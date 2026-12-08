@@ -14,7 +14,7 @@ declare global {
  */
 export function track(goal: string, params?: Record<string, unknown>) {
   if (typeof window === 'undefined') return;
-  const id = Number(process.env.NEXT_PUBLIC_YM_ID);
+  const id = Number(process.env.NEXT_PUBLIC_YM_ID || '114954831');
   try {
     if (id && window.ym) window.ym(id, 'reachGoal', goal, params);
     window.dataLayer?.push({ event: goal, ...params });
