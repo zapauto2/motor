@@ -8,6 +8,9 @@ on:
       domain:
         description: 'Домен для проверки (пусто — из NEXT_PUBLIC_SITE_URL)'
         required: false
+      path:
+        description: 'Папка проекта (пусто — DEPLOY_PATH)'
+        required: false
 
 jobs:
   diagnose:
@@ -39,7 +42,7 @@ jobs:
           SSH_USER: ${{ secrets.SSH_USER }}
           SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
           SSHPASS: ${{ secrets.SSH_PASSWORD }}
-          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          DEPLOY_PATH: ${{ inputs.path || vars.DEPLOY_PATH }}
         run: |
           sudo apt-get install -y -qq sshpass > /dev/null
           sshpass -e ssh -p $SSH_PORT -o StrictHostKeyChecking=accept-new $SSH_USER@$SSH_HOST "
