@@ -3,7 +3,7 @@
 // Пустая переменная (например, не заполненная в GitHub) считается незаданной
 const env = (k: string, d = '') => (process.env[k] || d).trim();
 
-const phone = env('NEXT_PUBLIC_PHONE', '+330296342190');
+const phone = env('NEXT_PUBLIC_PHONE', '+79206172888');
 
 export const site = {
   name: env('NEXT_PUBLIC_SITE_NAME', 'МОТОР.'),
@@ -11,7 +11,7 @@ export const site = {
   /** Номер для ссылок tel: — только цифры и «+» */
   phone,
   /** Номер для показа людям */
-  phoneDisplay: env('NEXT_PUBLIC_PHONE_DISPLAY', '+330 (29) 634‑21‑90'),
+  phoneDisplay: env('NEXT_PUBLIC_PHONE_DISPLAY', '+7 (920) 617‑28‑88'),
   hours: env('NEXT_PUBLIC_WORK_HOURS', 'Ежедневно 9:00–21:00'),
   address: env('NEXT_PUBLIC_ADDRESS', ''),
   /** Номер WhatsApp только цифрами, например 79991234567. Пусто — кнопка скрыта. */
