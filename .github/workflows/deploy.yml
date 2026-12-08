@@ -107,6 +107,7 @@ jobs:
             mv .deploy-new/.next .deploy-new/node_modules .deploy-new/public .
             mv -f .deploy-new/server.cjs .deploy-new/package.json .deploy-new/.env.example .
             rm -rf .deploy-new .site.tgz
+            rm -f motor-hosting.zip index.html package-lock.json
             mkdir -p tmp && touch tmp/restart.txt
             ${RESTART_CMD:-true}
             echo 'Файлы обновлены'"
