@@ -44,4 +44,9 @@ jobs:
             echo '== сокеты'; find ~ -maxdepth 4 -name '*.sock' 2>/dev/null | head
             echo '== логи'; for f in \$(find ~ -maxdepth 4 \( -name '*.log' -o -name 'stderr*' -o -name 'stdout*' \) -mmin -120 2>/dev/null | head -8); do echo \"--- \$f\"; tail -n 30 \"\$f\"; done
             echo '== конфиги панели'; ls -la ~ | head -40
+            echo '== nodejs dir'; ls -la ~/nodejs 2>&1 | head; for f in ~/nodejs/*; do [ -f \"\$f\" ] && { echo \"--- \$f\"; head -c 1500 \"\$f\"; echo; }; done
+            echo '== pm2'; ls -la ~/.pm2 2>&1 | head; tail -n 40 ~/.pm2/logs/*.log 2>/dev/null | tail -80; cat ~/.pm2/dump.pm2 2>/dev/null | head -c 2000
+            echo '== package.json'; cat '$DEPLOY_PATH/package.json'
+            echo '== env/ecosystem'; ls -la '$DEPLOY_PATH'/tmp; find ~ -maxdepth 3 \( -name 'ecosystem*' -o -name '*.service' -o -name 'nodejs*.json' \) 2>/dev/null | head
+            echo '== свежие логи ~/logs'; ls -la ~/logs; for f in \$(find ~/logs ~/nodejs ~/.pm2 -type f -mmin -180 2>/dev/null | grep -v access | head -10); do echo \"--- \$f\"; tail -n 25 \"\$f\"; done
           " 2>&1 | grep -v 'post-quantum\|store now\|openssh.com/pq'
