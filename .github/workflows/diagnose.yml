@@ -1,0 +1,47 @@
+name: Diagnose
+
+# Диагностика: DNS домена, доступность сайта и состояние приложения на сервере.
+# Actions → Diagnose → Run workflow
+on:
+  workflow_dispatch:
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: DNS и доступность
+        env:
+          SITE: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+          HOST_IP: ${{ secrets.SSH_HOST }}
+        run: |
+          D=$(echo "$SITE" | sed -E 's#^https?://##; s#/.*##')
+          echo "== Домен: $D"
+          for t in A AAAA NS; do echo "-- $t"; dig +short $t "$D"; done
+          echo "-- www A"; dig +short A "www.$D"
+          echo "-- IP сервера хостинга"; dig +short A "$HOST_IP"
+          echo "== HTTP"; curl -sS -m 20 -o /dev/null -w "%{http_code} %{redirect_url}\n" "http://$D/" || true
+          echo "== HTTPS"; curl -sS -m 20 -o /dev/null -w "%{http_code}\n" "https://$D/" || true
+          IP=$(dig +short A "$HOST_IP" | tail -1)
+          echo "== HTTP напрямую на сервер хостинга ($IP) с Host: $D"
+          curl -sS -m 20 -o /dev/null -w "%{http_code} %{redirect_url}\n" -H "Host: $D" "http://$IP/" || true
+          curl -sS -m 20 -k -o /dev/null -w "https %{http_code}\n" --resolve "$D:443:$IP" "https://$D/" || true
+
+      - name: Сервер
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          sudo apt-get install -y -qq sshpass > /dev/null
+          sshpass -e ssh -p $SSH_PORT -o StrictHostKeyChecking=accept-new $SSH_USER@$SSH_HOST "
+            echo '== pwd'; pwd
+            echo '== node'; command -v node; node -v 2>&1; ls /opt/alt 2>/dev/null | head
+            echo '== папка проекта'; ls -la '$DEPLOY_PATH' | head -30
+            echo '== процессы node'; ps -u \$(whoami) -o pid,etime,args 2>/dev/null | grep -i -E 'node|server' | grep -v grep | head
+            echo '== сокеты'; find ~ -maxdepth 4 -name '*.sock' 2>/dev/null | head
+            echo '== логи'; for f in \$(find ~ -maxdepth 4 \( -name '*.log' -o -name 'stderr*' -o -name 'stdout*' \) -mmin -120 2>/dev/null | head -8); do echo \"--- \$f\"; tail -n 30 \"\$f\"; done
+            echo '== конфиги панели'; ls -la ~ | head -40
+          " 2>&1 | grep -v 'post-quantum\|store now\|openssh.com/pq'
