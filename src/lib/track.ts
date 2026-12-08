@@ -1,0 +1,24 @@
+'use client';
+
+declare global {
+  interface Window {
+    ym?: (id: number, method: string, ...args: unknown[]) => void;
+    dataLayer?: unknown[];
+  }
+}
+
+/**
+ * Цели для рекламы и аналитики:
+ * call — клик по телефону, whatsapp / telegram — по мессенджеру,
+ * lead_callback / lead_vin — отправленная форма, search — поиск.
+ */
+export function track(goal: string, params?: Record<string, unknown>) {
+  if (typeof window === 'undefined') return;
+  const id = Number(process.env.NEXT_PUBLIC_YM_ID);
+  try {
+    if (id && window.ym) window.ym(id, 'reachGoal', goal, params);
+    window.dataLayer?.push({ event: goal, ...params });
+  } catch {
+    /* аналитика не должна ломать сайт */
+  }
+}

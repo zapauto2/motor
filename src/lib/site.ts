@@ -1,0 +1,53 @@
+/** Настройки сайта. Всё, что зависит от бизнеса, задаётся переменными окружения (см. .env.example). */
+
+const env = (k: string, d = '') => (process.env[k] ?? d).trim();
+
+const phone = env('NEXT_PUBLIC_PHONE', '+330296342190');
+
+export const site = {
+  name: env('NEXT_PUBLIC_SITE_NAME', 'МОТОР.'),
+  url: env('NEXT_PUBLIC_SITE_URL', 'http://localhost:3000').replace(/\/$/, ''),
+  /** Номер для ссылок tel: — только цифры и «+» */
+  phone,
+  /** Номер для показа людям */
+  phoneDisplay: env('NEXT_PUBLIC_PHONE_DISPLAY', '+330 (29) 634‑21‑90'),
+  hours: env('NEXT_PUBLIC_WORK_HOURS', 'Ежедневно 9:00–21:00'),
+  address: env('NEXT_PUBLIC_ADDRESS', ''),
+  /** Номер WhatsApp только цифрами, например 79991234567. Пусто — кнопка скрыта. */
+  whatsapp: env('NEXT_PUBLIC_WHATSAPP').replace(/\D/g, ''),
+  /** Ник в Telegram без @. Пусто — кнопка скрыта. */
+  telegram: env('NEXT_PUBLIC_TELEGRAM').replace(/^@/, ''),
+  /** Счётчик Яндекс Метрики */
+  metrikaId: env('NEXT_PUBLIC_YM_ID'),
+  /** Сколько свежих позиций фида помечать «Новинка» */
+  newCount: Number(env('NEW_COUNT', '12')) || 12,
+  /** Оператор персональных данных для политики конфиденциальности */
+  legalName: env('NEXT_PUBLIC_LEGAL_NAME', '[Наименование продавца]'),
+  legalEmail: env('NEXT_PUBLIC_LEGAL_EMAIL', '[email для обращений]'),
+};
+
+export const telHref = `tel:${site.phone}`;
+
+export function whatsappHref(text?: string): string | null {
+  if (!site.whatsapp) return null;
+  return `https://wa.me/${site.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
+}
+
+export function telegramHref(text?: string): string | null {
+  if (!site.telegram) return null;
+  // Telegram не умеет подставлять текст в личный чат по нику, текст уходит через share-ссылку только в группы,
+  // поэтому для личного чата просто открываем диалог.
+  void text;
+  return `https://t.me/${site.telegram}`;
+}
+
+export function formatPrice(n: number): string {
+  return n.toLocaleString('ru-RU').replace(/ /g, ' ') + ' ₽';
+}
+
+export function plural(n: number, one: string, few: string, many: string): string {
+  const a = n % 10, b = n % 100;
+  if (a === 1 && b !== 11) return one;
+  if (a >= 2 && a <= 4 && (b < 10 || b >= 20)) return few;
+  return many;
+}

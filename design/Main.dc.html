@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Двигатели — главная</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fff}
+a{color:#111;text-decoration:none}a:hover{color:#2347E0}
+button{font-family:inherit;cursor:pointer}
+.card:hover{border-color:#B9C4F5}
+.card:hover .cimg{transform:scale(1.03)}
+.call:hover{background:#1A38B8}
+.ccall:hover{background:#1A38B8}
+@media (max-width:1200px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media (max-width:1024px){
+.hero{height:560px!important}.hero-in{padding:48px!important}.h1{font-size:48px!important}
+.sec{padding-left:24px!important;padding-right:24px!important}.hd{padding:0 24px!important}.hero-wrap{padding:16px 24px 0!important}
+.brands{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.nav{display:none!important}}
+@media (max-width:640px){
+.hd{padding:0 16px!important;height:64px!important}.hd-phone{display:none!important}.logo{font-size:22px!important}
+.hero-wrap{padding:12px 12px 0!important}.hero{height:600px!important;border-radius:20px!important}
+.scrim{background:linear-gradient(0deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.45) 50%,rgba(0,0,0,.05) 100%)!important}
+.hero-in{padding:24px 20px!important;justify-content:flex-end!important}.hero-txt{gap:14px!important}
+.eyebrow{font-size:12px!important}.h1{font-size:32px!important;line-height:1.05!important}.lead{font-size:15px!important}
+.hero-btns{flex-direction:column!important}.hero-btns a{justify-content:center!important;height:52px!important}
+.sec{padding-left:16px!important;padding-right:16px!important}
+#filter{padding-top:48px!important}#catalog{padding-top:36px!important}#contacts{padding-top:56px!important;padding-bottom:32px!important}
+.h2{font-size:28px!important}.sub{margin-bottom:24px!important;font-size:15px!important}
+.brands{gap:10px!important}.tile{height:72px!important;padding:0 12px!important;gap:10px!important}
+.bdg{width:44px!important;height:44px!important}.bdg img{width:26px!important;height:26px!important}
+.bname{font-size:14px!important}.bcount{font-size:12px!important}
+.frow{flex-direction:column!important;gap:20px!important;margin-top:24px!important}.frow>div{width:100%}
+.segs{display:flex!important;width:100%;box-sizing:border-box}.segs button{flex:1 1 0;padding:0 6px!important;font-size:14px!important}
+.chead{margin-bottom:16px!important;padding-bottom:12px!important}.ccount{font-size:15px!important}.cact{gap:14px!important}.cact button{font-size:14px!important}.sortk{display:none}
+.grid{gap:10px!important}.card{border-radius:14px!important}.cimgw{aspect-ratio:1/1!important}
+.cb{top:8px!important;padding:4px 7px!important;font-size:11px!important}.cb.l{left:8px!important}.cb.r{right:8px!important}
+.cbody{padding:12px 12px 0!important;gap:4px!important}.cdesc{font-size:12px!important;min-height:32px!important;line-height:1.35!important}
+.ctitle{font-size:15px!important}.cmeta{font-size:11px!important;gap:4px 6px!important}.cmeta .pill{padding:3px 6px!important}
+.cfoot{padding:12px!important;gap:8px}.cprice{font-size:16px!important}.ccall{width:40px!important;height:40px!important;border-radius:12px!important}
+.more{width:100%}.morew{margin-top:20px!important}
+.cta{padding:28px 20px!important;border-radius:20px!important}.cta h2{font-size:26px!important}.cta-btns{width:100%}.cta-btns a{flex:1 1 100%;justify-content:center;height:52px!important}
+.foot{flex-direction:column!important;padding-top:24px!important}
+}
+</style>
+</helmet>
+<div style="font-family: Onest, system-ui, sans-serif; color: #111111; background: #FFFFFF; min-height: 100vh">
+
+<header style="border-bottom: 1px solid #E6E6E3; background: #FFFFFF">
+<div class="hd" style="max-width: 1280px; margin: 0 auto; padding: 0 32px; height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap">
+<a href="#top" class="logo" style="font-size: 26px; font-weight: 800; letter-spacing: -0.03em; color: #111111">МОТОР<span style="color: #2347E0">.</span></a>
+<nav class="nav" style="display: flex; gap: 32px; font-size: 15px; font-weight: 500; flex-wrap: wrap">
+<a href="#filter">Подбор</a>
+<a href="#catalog">Каталог</a>
+<a href="#contacts">Контакты</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 16px">
+<div class="hd-phone" style="display: flex; flex-direction: column; align-items: flex-end">
+<a href="tel:+330296342190" style="font-size: 17px; font-weight: 700">+330 (29) 634‑21‑90</a>
+<span style="font-size: 12px; color: #6B6B6B">Ежедневно 9:00–21:00</span>
+</div>
+<a href="tel:+330296342190" aria-label="Позвонить" class="call" style="width: 44px; height: 44px; border-radius: 12px; background: #2347E0; display: flex; align-items: center; justify-content: center; color: #FFFFFF">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+</div>
+</div>
+</header>
+
+<section id="top" class="hero-wrap" style="max-width: 1376px; margin: 0 auto; padding: 24px 32px 0">
+<div class="hero" style="position: relative; border-radius: 24px; overflow: hidden; background: #050505; height: 640px">
+<video ref="{{vidRef}}" src="{{vid.src}}" poster="{{vid.poster}}" autoPlay="{{ true }}" muted="{{ true }}" loop="{{ true }}" playsInline="{{ true }}" preload="auto" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"></video>
+<div aria-hidden="true" class="scrim" style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,0,0,0.62) 0%, rgba(0,0,0,0.35) 45%, rgba(0,0,0,0) 75%)"></div>
+<div class="hero-in" style="position: relative; height: 100%; box-sizing: border-box; padding: 64px; display: flex; flex-direction: column; justify-content: space-between">
+<div class="hero-txt" style="max-width: 640px; display: flex; flex-direction: column; gap: 20px">
+<span class="eyebrow" style="font-size: 14px; font-weight: 500; color: #C9CFE8; letter-spacing: 0.04em; text-transform: uppercase">Двигатели в наличии</span>
+<h1 class="h1" style="margin: 0; font-size: 60px; line-height: 1.02; font-weight: 700; letter-spacing: -0.035em; color: #FFFFFF">Двигатели для Mercedes‑Benz, Toyota, Lexus и Chevrolet</h1>
+<p class="lead" style="margin: 0; font-size: 18px; line-height: 1.5; color: #D6D6D6; max-width: 520px">Подберём мотор по марке, топливу и приводу. Позвоните — расскажем о наличии и совместимости с вашим авто.</p>
+<div class="hero-btns" style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px">
+<a href="#filter" style="height: 56px; padding: 0 28px; border-radius: 14px; background: #2347E0; color: #FFFFFF; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center; gap: 12px">Подобрать двигатель
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a href="tel:+330296342190" style="height: 56px; padding: 0 28px; border-radius: 14px; border: 1px solid rgba(255,255,255,0.35); color: #FFFFFF; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center">Позвонить</a>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="filter" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 88px 32px 0">
+<h2 class="h2" style="margin: 0 0 8px; font-size: 40px; font-weight: 700; letter-spacing: -0.03em">Подбор двигателя</h2>
+<p class="sub" style="margin: 0 0 36px; font-size: 16px; color: #6B6B6B">Выберите марку, тип топлива и привод — каталог обновится сразу.</p>
+
+<div style="font-size: 14px; font-weight: 600; margin-bottom: 14px">Марка автомобиля</div>
+<div class="brands" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{brands}}" as="b" hint-placeholder-count="4">
+<button type="button" onClick="{{b.pick}}" aria-pressed="{{b.on}}" class="tile" style="{{b.tile}}">
+<span class="bdg" style="{{b.badge}}"><img src="{{b.logo}}" alt="" style="{{b.logoStyle}}"></span>
+<span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span class="bname" style="font-size: 16px; font-weight: 600; color: #111111; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{b.name}}</span><span class="bcount" style="font-size: 13px; color: #6B6B6B">{{b.count}}</span></span>
+</button>
+</sc-for>
+</div>
+
+<div class="frow" style="display: flex; gap: 48px; flex-wrap: wrap; margin-top: 32px">
+<div>
+<div style="font-size: 14px; font-weight: 600; margin-bottom: 14px">Топливо</div>
+<div class="segs" style="display: inline-flex; padding: 4px; border-radius: 14px; background: #F2F2EF; gap: 4px">
+<sc-for list="{{fuels}}" as="f" hint-placeholder-count="3">
+<button type="button" onClick="{{f.pick}}" aria-pressed="{{f.on}}" style="{{f.seg}}">{{f.label}}</button>
+</sc-for>
+</div>
+</div>
+<div>
+<div style="font-size: 14px; font-weight: 600; margin-bottom: 14px">Привод</div>
+<div class="segs" style="display: inline-flex; padding: 4px; border-radius: 14px; background: #F2F2EF; gap: 4px">
+<sc-for list="{{drives}}" as="d" hint-placeholder-count="4">
+<button type="button" onClick="{{d.pick}}" aria-pressed="{{d.on}}" style="{{d.seg}}">{{d.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+</section>
+
+<section id="catalog" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 56px 32px 0">
+<div class="chead" style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 20px; border-bottom: 1px solid #E6E6E3; margin-bottom: 28px; gap: 16px; flex-wrap: wrap">
+<div class="ccount" style="font-size: 17px; font-weight: 700">{{countLabel}}</div>
+<div class="cact" style="display: flex; align-items: center; gap: 20px">
+<button type="button" onClick="{{reset}}" style="border: 0; background: none; padding: 0; min-height: 44px; font-size: 15px; color: #2347E0; font-weight: 500">Сбросить фильтры</button>
+<button type="button" onClick="{{toggleSort}}" style="border: 0; background: none; padding: 0; min-height: 44px; font-size: 15px; color: #6B6B6B"><span class="sortk">Сортировка </span><b style="color: #111111; font-weight: 600">{{sortLabel}}</b> ↕</button>
+</div>
+</div>
+
+<div class="grid" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+<sc-for list="{{items}}" as="e" hint-placeholder-count="6">
+<div class="card" style="border: 1px solid #E6E6E3; border-radius: 16px; overflow: hidden; background: #FFFFFF; display: flex; flex-direction: column; min-width: 0">
+<a href="{{e.href}}" style="display: block; color: #111111">
+<div class="cimgw" style="position: relative; background: #F2F2EF; aspect-ratio: 4 / 3; overflow: hidden">
+<img class="cimg" src="{{e.img}}" alt="{{e.title}}" style="width: 100%; height: 100%; object-fit: cover; transition: transform .3s">
+<span class="cb l" style="position: absolute; top: 14px; left: 14px; padding: 6px 10px; border-radius: 8px; background: #FFFFFF; font-size: 12px; font-weight: 600">{{e.fuelLabel}}</span>
+<sc-if value="{{e.isNew}}" hint-placeholder-val="{{ true }}"><span class="cb r" style="position: absolute; top: 14px; right: 14px; padding: 6px 10px; border-radius: 8px; background: #2347E0; color: #FFFFFF; font-size: 12px; font-weight: 600">Новинка</span></sc-if>
+</div>
+<div class="cbody" style="padding: 18px 20px 0; display: flex; flex-direction: column; gap: 6px">
+<span class="cdesc" style="font-size: 13px; line-height: 1.4; color: #6B6B6B; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 36px">{{e.desc}}</span>
+<span class="ctitle" style="font-size: 20px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden">{{e.title}}</span>
+<div class="cmeta" style="display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; font-size: 13px; color: #444444; margin-top: 4px"><span class="pill" style="padding: 4px 8px; border-radius: 6px; background: #EEF1FD; color: #1A38B8; font-weight: 600">Арт. {{e.sku}}</span><span>OEM <b style="font-weight: 600; letter-spacing: 0.02em; color: #111111; word-break: break-all">{{e.oem}}</b></span></div>
+</div>
+</a>
+<div class="cfoot" style="margin-top: auto; padding: 18px 20px 20px; display: flex; align-items: center; justify-content: space-between">
+<span class="cprice" style="font-size: 22px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap">{{e.price}}</span>
+<a href="tel:+330296342190" aria-label="Позвонить по этому двигателю" class="ccall" style="flex: none; width: 48px; height: 48px; border-radius: 14px; background: #2347E0; color: #FFFFFF; display: flex; align-items: center; justify-content: center">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+</a>
+</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}">
+<div class="morew" style="display: flex; justify-content: center; margin-top: 36px">
+<button type="button" class="more" onClick="{{more}}" style="height: 56px; padding: 0 32px; border-radius: 14px; border: 1px solid #D4D4D0; background: #FFFFFF; font-size: 16px; font-weight: 600; color: #111111">{{moreLabel}}</button>
+</div>
+</sc-if>
+<sc-if value="{{empty}}" hint-placeholder-val="{{ false }}">
+<div style="padding: 48px 20px; text-align: center; border: 1px dashed #D4D4D0; border-radius: 16px">
+<div style="font-size: 20px; font-weight: 700; margin-bottom: 8px">Сейчас такого мотора нет в каталоге</div>
+<div style="font-size: 15px; color: #6B6B6B">Позвоните — проверим наличие и привезём под заказ.</div>
+</div>
+</sc-if>
+</section>
+
+<section id="contacts" class="sec" style="max-width: 1280px; margin: 0 auto; padding: 96px 32px 64px">
+<div class="cta" style="border-radius: 24px; background: #111111; color: #FFFFFF; padding: 56px; display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap">
+<div style="max-width: 560px">
+<h2 style="margin: 0 0 12px; font-size: 36px; font-weight: 700; letter-spacing: -0.03em; color: #FFFFFF">Не нашли свой двигатель?</h2>
+<p style="margin: 0; font-size: 16px; line-height: 1.5; color: #BDBDBD">Назовите VIN или модель авто — подскажем подходящий мотор и сроки.</p>
+</div>
+<div class="cta-btns" style="display: flex; gap: 12px; flex-wrap: wrap">
+<a href="tel:+330296342190" style="height: 56px; padding: 0 28px; border-radius: 14px; background: #2347E0; color: #FFFFFF; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center">Позвонить</a>
+<a href="#contacts" style="height: 56px; padding: 0 28px; border-radius: 14px; background: #FFFFFF; color: #111111; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center">Написать в WhatsApp</a>
+<a href="#contacts" style="height: 56px; padding: 0 28px; border-radius: 14px; border: 1px solid #3A3A3A; color: #FFFFFF; font-size: 16px; font-weight: 600; display: inline-flex; align-items: center">Telegram</a>
+</div>
+</div>
+<div class="foot" style="display: flex; justify-content: space-between; padding-top: 32px; font-size: 13px; color: #6B6B6B; flex-wrap: wrap; gap: 12px">
+<span>© МОТОР. Все права защищены</span>
+<span>[Адрес склада] · +330 (29) 634‑21‑90</span>
+</div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { brand: null, fuel: null, drive: null, sort: 'new', limit: 12 }; }
+  renderVals() {
+    const vidRef = (el) => { if (el) { el.muted = true; el.defaultMuted = true; const p = el.play && el.play(); if (p && p.catch) p.catch(() => {}); } };
+    const mob = typeof window !== 'undefined' && window.innerWidth <= 640;
+    const vid = mob ? { src: '/_blob/c4bb2e08c56778bf444a9b0693eb8d3b', poster: '/_blob/ea2451b438a831836ffc45a5021f673a' } : { src: '/_blob/41c59a5ad207d287d2364a3daeb5d2a0', poster: '/_blob/967d767de6d7430209fea39f41202881' };
+    const A = '#2347E0';
+    const s = this.state;
+    const B = [
+      { id: 'mb', name: 'Mercedes‑Benz', logo: '/_blob/98cd0a9ff2a3d7b268e34a168d06c0fa' },
+      { id: 'toyota', name: 'Toyota', logo: '/_blob/c84750bfa0336389853e51e6118adbe7' },
+      { id: 'lexus', name: 'Lexus', logo: '/_blob/a7fbe0e72aee150c4ffb93232875fbec' },
+      { id: 'chevrolet', name: 'Chevrolet', logo: '/_blob/e8be2eff1f08f07644a7be974df9b412' }
+    ];
+    const RAW = [{"id":"17/1-10","t":"Chevrolet Equinox III","d":"Equinox III · 2019 · 1.5 л · бензин","o":"12661631","n":70000,"b":"chevrolet","f":"petrol","r":"","i":"/_blob/028e12fb0ba4fc1d316cd2eb5b67a791","k":5},{"id":"17/1-16","t":"Chevrolet Equinox III","d":"Equinox III · 2019 · 1.5 л · бензин","o":"M2191900GDYX1297, 191901297, 811854488, 12661631","n":110000,"b":"chevrolet","f":"petrol","r":"awd","i":"/_blob/0e5880a8e292cbf164d34f670ede78ea","k":2},{"id":"20236523","t":"Lexus 3GR","d":"GS III · 2006 · 3.0 л · бензин","o":"3GR","n":80000,"b":"lexus","f":"petrol","r":"awd","i":"/_blob/d6e131a12cbd5484ca67d09b8476c516","k":112},{"id":"00008299V2","t":"Lexus 2AR","d":"NX Z10 · 2016 · 2.5 л · бензин","o":"2AR","n":100000,"b":"lexus","f":"petrol","r":"","i":"/_blob/63e569080f90d3ae0b6630ec05a19013","k":35},{"id":"8296","t":"Lexus 2GR-FE","d":"RX IV · 2018 · 3.5 л · бензин","o":"2GR","n":120000,"b":"lexus","f":"petrol","r":"","i":"/_blob/6d99093f38cf052385e2fdb964dcec5d","k":67},{"id":"8297","t":"Lexus RX IV","d":"RX IV · 2018 · 3.5 л · бензин","o":"X2GRX82A","n":120000,"b":"lexus","f":"petrol","r":"","i":"/_blob/06d816177a10baaf7a9b8b33104a446b","k":68},{"id":"33210353","t":"Mercedes‑Benz OM166.940","d":"A-класс W168 · 2000 · 1.4 л · бензин","o":"166940","n":15000,"b":"mb","f":"petrol","r":"","i":"/_blob/937a8272aa8eaff93dbee56d24f05d18","k":18},{"id":"7570","t":"Mercedes‑Benz OM640.940","d":"A-класс W169 · 2007 · 2.0 л · дизель","o":"640940","n":25000,"b":"mb","f":"diesel","r":"","i":"/_blob/893bf02146a158e8a484035c46d80f0a","k":89},{"id":"672","t":"Mercedes‑Benz OM640.940","d":"A-класс W169 рестайлинг · 2009 · 2.0 л · дизель","o":"640940","n":25000,"b":"mb","f":"diesel","r":"","i":"/_blob/e076dc96a5cd1cc0e6f19a5d5ef245d2","k":103},{"id":"7644","t":"Mercedes‑Benz A-класс W168 рестайлинг","d":"A-класс W168 рестайлинг · 2003 · 1.6 л · бензин","o":"166940","n":30000,"b":"mb","f":"petrol","r":"","i":"/_blob/c51afc7ab273124aaa9124cf20d74cac","k":73},{"id":"19705425","t":"Mercedes‑Benz A-класс W169","d":"A-класс W169 · 2008 · 1.5 л · бензин","o":"—","n":35000,"b":"mb","f":"petrol","r":"","i":"/_blob/5ccd2538d5be114dd1020b51fd40f362","k":107},{"id":"19705414","t":"Mercedes‑Benz 266.960","d":"A-класс W169 · 2008 · бензин","o":"266960","n":40000,"b":"mb","f":"petrol","r":"","i":"/_blob/82fb8b4df10c3a46eb82699a4ebe8f5d","k":108},{"id":"23406016","t":"Mercedes‑Benz 266.920","d":"A-класс W169 · 2007 · 1.5 л · бензин","o":"266920","n":40000,"b":"mb","f":"petrol","r":"","i":"/_blob/60e2fa3dce9d769fba49ca07c582a42c","k":109},{"id":"00013134V1","t":"Mercedes‑Benz 270.910","d":"A-класс W176 · 2013 · 1.8 л · бензин","o":"270910","n":85000,"b":"mb","f":"petrol","r":"","i":"/_blob/d13297e7563da935bd37026b61deb1d9","k":33},{"id":"00009095V1","t":"Mercedes‑Benz OM607.951","d":"A-класс W176 · 2014 · 1.5 л · дизель","o":"607951","n":90000,"b":"mb","f":"diesel","r":"","i":"/_blob/1d57b29cfb0286bc6a3886afabe4b0c4","k":60},{"id":"7012","t":"Mercedes‑Benz 607.952","d":"A-класс W176 · 2014 · дизель","o":"607952","n":100000,"b":"mb","f":"diesel","r":"","i":"/_blob/5f76fa870d7ce6b7600a3dfa6d13bb71","k":90},{"id":"7014","t":"Mercedes‑Benz A-класс W176","d":"A-класс W176 · 2014 · дизель","o":"651930651.930651, 930","n":230000,"b":"mb","f":"diesel","r":"","i":"/_blob/6e4414521fa70535011154501827ef00","k":96},{"id":"00007570V1","t":"Mercedes‑Benz OM640.940","d":"B-класс W245 · 2007 · 2.0 л · дизель","o":"—","n":25000,"b":"mb","f":"diesel","r":"","i":"/_blob/75f2c896565fc47fb36bd33a82dc9475","k":72},{"id":"00000672V1","t":"Mercedes‑Benz B-класс W245 рестайлинг","d":"B-класс W245 рестайлинг · 2009 · 1.8 л · дизель","o":"640940","n":25000,"b":"mb","f":"diesel","r":"","i":"/_blob/92b90c154a2af2969eacbc072dc2df76","k":104},{"id":"19705423","t":"Mercedes‑Benz M266.940","d":"B-класс W245 · 2008 · 1.7 л · бензин","o":"266940","n":30000,"b":"mb","f":"petrol","r":"","i":"/_blob/06dc3d2248e487fc0957f3c1252af6a8","k":105},{"id":"23406023","t":"Mercedes‑Benz M266.920","d":"B-класс W245 · 2008 · 1.5 л · бензин","o":"266920","n":30000,"b":"mb","f":"petrol","r":"","i":"/_blob/547f5d8d158fc0b12eb46d17271b04ae","k":106},{"id":"7896","t":"Mercedes‑Benz OM640.941","d":"B-класс W245 · 2007 · 2.0 л · дизель","o":"640941","n":35000,"b":"mb","f":"diesel","r":"","i":"/_blob/79c8ba26df85b0785c82b6e8ac0c72e9","k":71},{"id":"33210431444","t":"Mercedes‑Benz M266","d":"B-класс W245 · 2006 · 2.0 л · бензин","o":"266980","n":40000,"b":"mb","f":"petrol","r":"","i":"/_blob/114c95504558dba18f61440f5b2a2712","k":16},{"id":"33210431809","t":"Mercedes‑Benz 266.960","d":"B-класс W245 · 2008 · 2.0 л · бензин","o":"266960","n":45000,"b":"mb","f":"petrol","r":"","i":"/_blob/58e410fcf4efda6370fca2ee6e9eb2c4","k":14},{"id":"19705416","t":"Mercedes‑Benz 266.960","d":"B-класс W245 · 2008 · 2.0 л · бензин","o":"266960","n":50000,"b":"mb","f":"petrol","r":"","i":"/_blob/27d41ef4eaa4bcb7dcb6f36fb3eea9ef","k":110},{"id":"13134","t":"Mercedes‑Benz M270.910","d":"B-класс W246 · 2013 · 1.6 л · бензин","o":"270910","n":85000,"b":"mb","f":"petrol","r":"","i":"/_blob/094d31f9065cc21d360f2a5873a0e970","k":32},{"id":"9095","t":"Mercedes‑Benz OM607.951","d":"B-класс W246 · 2014 · 1.5 л · дизель","o":"607951","n":100000,"b":"mb","f":"diesel","r":"","i":"/_blob/f7450053dda49815874c4733d3bb381d","k":63},{"id":"00007012V1","t":"Mercedes‑Benz 607.952","d":"B-класс W246 · 2014 · дизель","o":"607952","n":100000,"b":"mb","f":"diesel","r":"","i":"/_blob/2d207327b8dc8fd8d672f14cde149e62","k":91},{"id":"00007014V1","t":"Mercedes‑Benz B-класс W246","d":"B-класс W246 · 2014 · дизель","o":"651930","n":200000,"b":"mb","f":"diesel","r":"","i":"/_blob/96db1c02036ea8442ac4c96b0ad5af23","k":92},{"id":"00007014V3","t":"Mercedes‑Benz OM651.930","d":"B-класс W246 рестайлинг · 2015 · 2.1 л · дизель","o":"651930","n":200000,"b":"mb","f":"diesel","r":"","i":"/_blob/a49c2ac9c8004f2486d96db29af012b3","k":94},{"id":"7427","t":"Mercedes‑Benz 282.914","d":"B-класс W247 · 2018 - 2022 · бензин","o":"282914","n":300000,"b":"mb","f":"petrol","r":"","i":"/_blob/1b8619a563a3d734073e46539b4e1916","k":87},{"id":"33210308","t":"Mercedes‑Benz M111.921","d":"C-класс W202/S202 · 1995 · 1.8 л · бензин","o":"111921","n":25000,"b":"mb","f":"petrol","r":"","i":"/_blob/4b0083284c2ca5d847c6d6f2137c4f67","k":23},{"id":"33210342","t":"Mercedes‑Benz M111","d":"C-класс W202/S202 · 1995 · 2.0 л · бензин","o":"111940","n":30000,"b":"mb","f":"petrol","r":"","i":"/_blob/efc9d58b1f14e49392b20723fa45d68c","k":19},{"id":"33210310","t":"Mercedes‑Benz M111.945","d":"C-класс W202/S202 рестайлинг · 1998 · 2.0 л · бензин","o":"111945","n":35000,"b":"mb","f":"petrol","r":"","i":"/_blob/fcebc30c20bfe095216e996930ba7dda","k":22},{"id":"7739","t":"Mercedes‑Benz M111.941","d":"C-класс W202/S202 · 1995 · 2.0 л · бензин","o":"111941","n":35000,"b":"mb","f":"petrol","r":"","i":"/_blob/5322ec9f06ead69bacaceb4277bc179a","k":74},{"id":"00007740V1","t":"Mercedes‑Benz M111.942","d":"C-класс W202/S202 · 1996 · 2.0 л · бензин","o":"111942","n":35000,"b":"mb","f":"petrol","r":"","i":"/_blob/edda7dba5f712ddc5564c92ad489a709","k":77},{"id":"33210311","t":"Mercedes‑Benz M111.975","d":"C-класс W202/S202 · 1995 · 2.3 л · бензин","o":"111975","n":40000,"b":"mb","f":"petrol","r":"","i":"/_blob/5ddb9a8147e24e85e75d4515e84ce826","k":21},{"id":"11352","t":"Mercedes‑Benz M111.951","d":"C-класс W203/S203/CL203 · 2001 · 2.0 л · бензин","o":"111951","n":40000,"b":"mb","f":"petrol","r":"","i":"/_blob/e4dd1a9bc5ccc252043f90d52edbb2d7","k":44},{"id":"33210431419","t":"Mercedes‑Benz M272.948","d":"C-класс W204/S204 · 2008 · 3.0 л · бензин","o":"272948","n":100000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/6be8d2a5106f9dbee9049e7130fed36f","k":17},{"id":"7742","t":"Mercedes‑Benz M271","d":"C-класс W203/S203/CL203 рестайлинг · 2005 · бензин","o":"271","n":118700,"b":"mb","f":"petrol","r":"","i":"/_blob/26f7f881be6167271688503e8fefa8dc","k":79},{"id":"7197","t":"Mercedes‑Benz M271.946","d":"C-класс W203/S203/CL203 рестайлинг · 2005 · 1.8 л · бензин","o":"271.946","n":120000,"b":"mb","f":"petrol","r":"","i":"/_blob/21a2d755180b624150f0c059428d67d3","k":80},{"id":"33210140","t":"Mercedes‑Benz OM646","d":"C-класс W204/S204 · 2008 · 2.2 л · дизель","o":"646811","n":150000,"b":"mb","f":"diesel","r":"","i":"/_blob/8721ecd0d7b7219d2b8a86c8c342d573","k":25},{"id":"7016","t":"Mercedes‑Benz 272.941","d":"C-класс W203/S203/CL203 рестайлинг · 2007 · 3.0 л · бензин","o":"272941272.941272, 941","n":230000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/30f36f58cca05efd0b0d18c64899aa87","k":97},{"id":"21258631V2","t":"Mercedes‑Benz M272.948","d":"C-класс W204/S204 · 2010 · 3.0 л · бензин","o":"272948","n":240000,"b":"mb","f":"petrol","r":"","i":"/_blob/2829c4c02d42237679875d1973b81a54","k":29},{"id":"21258631","t":"Mercedes‑Benz C-класс W204/S204","d":"C-класс W204/S204 · 2008 · 3.0 л · бензин","o":"272948","n":250000,"b":"mb","f":"petrol","r":"","i":"/_blob/d1a5bbe392316e9800e9d354c66ed2fb","k":115},{"id":"17/1-3","t":"Mercedes‑Benz M272","d":"C-класс W204/S204/С204 рестайлинг · 2012 · 3.0 л · бензин","o":"272948","n":260000,"b":"mb","f":"petrol","r":"","i":"/_blob/efced711040f10b01bde40ac7dc4fe69","k":10},{"id":"10217","t":"Mercedes‑Benz M272","d":"C-класс W204/S204 · 2010 · 3.0 л · бензин","o":"272947","n":260000,"b":"mb","f":"petrol","r":"rwd","i":"/_blob/e2bc16c4e5c165801dddf5143f67a00c","k":51},{"id":"17/1-14","t":"Mercedes‑Benz M274.920","d":"C-класс W205/S205/C205/A205 · 2016 · 2.0 л · бензин","o":"274920","n":350000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/22e1e1d80564ae270f04b2c3c28f71a5","k":3},{"id":"7456","t":"Mercedes‑Benz OM264","d":"C-класс W205/S205/C205/A205 · 2018 · 1.6 л · бензин","o":"264910","n":350000,"b":"mb","f":"petrol","r":"","i":"/_blob/b7db53689bc95f4d415c3942bd92deb2","k":88},{"id":"33210433289","t":"Mercedes‑Benz OM651.911","d":"C-класс W204/S204/С204 рестайлинг · 2013 · 2.1 л · дизель","o":"651911","n":380000,"b":"mb","f":"diesel","r":"rwd","i":"/_blob/897aedec124a0e3b0113665d5dd559dc","k":1},{"id":"13497","t":"Mercedes‑Benz OM264","d":"C-класс W205/S205/C205/A205 · 2018 · 1.6 л · бензин","o":"264915","n":430000,"b":"mb","f":"petrol","r":"","i":"/_blob/f4f4489d1137bb195c0ae7f043aa4e7a","k":30},{"id":"00011515V1","t":"Mercedes‑Benz M276","d":"C-класс W205/S205/C205/A205 · 2016 · 3.0 л · бензин","o":"276823","n":550000,"b":"mb","f":"petrol","r":"","i":"/_blob/6b3119b8fac17d80f7de07a42167301e","k":46},{"id":"00011939V1","t":"Mercedes‑Benz CL-класс C215","d":"CL-класс C215 · 2002 · бензин","o":"137970","n":100000,"b":"mb","f":"petrol","r":"","i":"/_blob/c5799d2eb7d44a43fc477996ca08da69","k":38},{"id":"00013134V2","t":"Mercedes‑Benz 270.910","d":"CLA-класс C117/X117 · 2013 · 1.8 л · бензин","o":"270910","n":85000,"b":"mb","f":"petrol","r":"","i":"/_blob/2b8030b726afbdc2945d002635ddbe91","k":34},{"id":"00009095V2","t":"Mercedes‑Benz 607.951","d":"CLA-класс C117/X117 · 2014 · дизель","o":"607951","n":110000,"b":"mb","f":"diesel","r":"","i":"/_blob/5364582a74d8c6a512762dfc6b2efb64","k":64},{"id":"00007014V2","t":"Mercedes‑Benz CLA-класс C117/X117","d":"CLA-класс C117/X117 · 2014 · дизель","o":"651930","n":200000,"b":"mb","f":"diesel","r":"","i":"/_blob/b01e06b1675c44233a93aef9de99706a","k":93},{"id":"17/1-2","t":"Mercedes‑Benz OM270.910","d":"CLA-класс C117/X117 · 2013 · 1.6 л · бензин","o":"270910","n":210000,"b":"mb","f":"petrol","r":"","i":"/_blob/982fd1fce1f6da5936c925e335fba339","k":11},{"id":"7426","t":"Mercedes‑Benz OM282","d":"CLA-класс C118/X118 · 2019 · бензин","o":"282914","n":300000,"b":"mb","f":"petrol","r":"","i":"/_blob/0e7dcc1b244ca1a686a2d299c0744b31","k":86},{"id":"17/1-13","t":"Mercedes‑Benz M270.920","d":"CLA-класс C117/X117 · 2015 · 2.0 л · бензин","o":"270920","n":320000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/ac96802924f8226c5b9becda85452747","k":4},{"id":"00007742V1","t":"Mercedes‑Benz M271","d":"CLK-класс C209/A209 · 2005 · бензин","o":"271","n":121200,"b":"mb","f":"petrol","r":"","i":"/_blob/ed083e4b2416ca74a317336c3d34cfac","k":69},{"id":"00007197V1","t":"Mercedes‑Benz M271","d":"CLK-класс C209/A209 · 2005 · бензин","o":"271.946","n":121200,"b":"mb","f":"petrol","r":"","i":"/_blob/5a4143b64223382b5aed80c88b4b64da","k":82},{"id":"19174302","t":"Mercedes‑Benz 273.960","d":"CLS-класс C219 · 2007 · 5.5 л · бензин","o":"273960","n":250000,"b":"mb","f":"petrol","r":"","i":"/_blob/dc55edd0ef4c1b79ece73d6ace419f7e","k":114},{"id":"00010281V1","t":"Mercedes‑Benz M274","d":"CLS-класс C218/X218 рестайлинг · 2015 · 2.0 л · бензин","o":"274920","n":400000,"b":"mb","f":"petrol","r":"","i":"/_blob/4b97e9131a81d2a7860568d2311afc9b","k":55},{"id":"00007739V1","t":"Mercedes‑Benz M111.941","d":"E-класс W124/S124/C124/A124 · 1995 · 2.0 л · бензин","o":"111941","n":35000,"b":"mb","f":"petrol","r":"","i":"/_blob/6bfdd30fad8e3f60c84a78ec32ed4add","k":75},{"id":"7740","t":"Mercedes‑Benz M111.942","d":"E-класс W210/S210 · 1996 · 2.0 л · бензин","o":"111942","n":35000,"b":"mb","f":"petrol","r":"","i":"/_blob/b9543cfe675f31a37580e0cfc99d678b","k":76},{"id":"33210432299","t":"Mercedes‑Benz M111","d":"E-класс W210/S210 рестайлинг · 2001 · 2.0 л · бензин","o":"111957","n":65000,"b":"mb","f":"petrol","r":"","i":"/_blob/aefb2c485bb4b6830ed96249addb9394","k":12},{"id":"21258677","t":"Mercedes‑Benz E-класс W211/S211 рестайлинг","d":"E-класс W211/S211 рестайлинг · 2008 · 3.5 л · бензин","o":"272972272","n":70000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/58d8279b0c6fd511b1c7585726d6724f","k":111},{"id":"00007197V2","t":"Mercedes‑Benz M271","d":"E-класс W211/S211 · 2005 · бензин","o":"271.946","n":120000,"b":"mb","f":"petrol","r":"","i":"/_blob/ebb9ca6ed87fa4b4ba96ec2445ae9d87","k":81},{"id":"33210205","t":"Mercedes‑Benz OM646.821","d":"E-класс W211/S211 рестайлинг · 2007 · дизель","o":"646821","n":140000,"b":"mb","f":"diesel","r":"","i":"/_blob/9a3649a8585da70c668b365df85aefb1","k":24},{"id":"33210431981","t":"Mercedes‑Benz 642.920","d":"E-класс W211/S211 рестайлинг · 2007 · дизель","o":"642920","n":180000,"b":"mb","f":"diesel","r":"","i":"/_blob/3657c3d14031bd10a668a0f83d65204f","k":13},{"id":"33210431672","t":"Mercedes‑Benz OM642.920","d":"E-класс W211/S211 рестайлинг · 2006 · 3.0 л · дизель","o":"642920","n":180000,"b":"mb","f":"diesel","r":"","i":"/_blob/e9b770a41ca7dda12c86f4679b32a0c4","k":15},{"id":"17/1-4","t":"Mercedes‑Benz M272","d":"E-класс W211/S211 рестайлинг · 2008 · 3.5 л · бензин","o":"272972","n":220000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/90fa6693104d42016443c430355ae79d","k":9},{"id":"00007016V1","t":"Mercedes‑Benz 272.941","d":"E-класс W211/S211 рестайлинг · 2007 · 3.0 л · бензин","o":"272941272.941272, 941","n":220000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/a184d43414466ae630d7dbf44095d9f7","k":95},{"id":"21258631V1","t":"Mercedes‑Benz OM272","d":"E-класс W212/S212/C207/A207 · 2010 · 3.0 л · бензин","o":"272948","n":240000,"b":"mb","f":"petrol","r":"","i":"/_blob/4708bb0c644d59c73014e8273e44b3a4","k":28},{"id":"00010217V1","t":"Mercedes‑Benz M272","d":"E-класс W211/S211 рестайлинг · 2009 · 3.0 л · бензин","o":"272947","n":260000,"b":"mb","f":"petrol","r":"","i":"/_blob/352f542cb8757702d527222275a2c271","k":52},{"id":"17/1-6","t":"Mercedes‑Benz M276.952","d":"E-класс W212/S212/C207/A207 рестайлинг · 2015 · 3.5 л · бензин","o":"A2760102906","n":300000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/1150fa186c19fb44fa9b3749320ae4d4","k":7},{"id":"5543","t":"Mercedes‑Benz E-класс W212/S212/C207/A207 рестайлинг","d":"E-класс W212/S212/C207/A207 рестайлинг · 2014 · 3.5 л · бензин","o":"276952","n":300000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/90e03330016915dbed8e5bf445b50cc9","k":102},{"id":"10281","t":"Mercedes‑Benz M274","d":"E-класс W212/S212/C207/A207 рестайлинг · 2015 · 2.0 л · бензин","o":"274920","n":400000,"b":"mb","f":"petrol","r":"","i":"/_blob/db41f4c3294039e515bbbc9d9f5f978f","k":54},{"id":"00010281V2","t":"Mercedes‑Benz M274","d":"E-класс W212/S212/C207/A207 рестайлинг · 2015 · 2.0 л · бензин","o":"274920","n":400000,"b":"mb","f":"petrol","r":"","i":"/_blob/e6c60776ef3582ae47e772333f930847","k":56},{"id":"00013497V1","t":"Mercedes‑Benz M264","d":"E-класс W213/S213/C238/A238 · 2018 · 1.6 л · бензин","o":"264915","n":430000,"b":"mb","f":"petrol","r":"","i":"/_blob/cd9acb3681f6206265769916145a54bb","k":31},{"id":"00011515V2","t":"Mercedes‑Benz 276.823","d":"E-класс W213/S213/C238/A238 · 2016 · бензин","o":"276823","n":550000,"b":"mb","f":"petrol","r":"","i":"/_blob/a382101eaceb5210a1d7bdc62070143d","k":39},{"id":"00007170V2","t":"Mercedes‑Benz 642.950","d":"GL-класс X164 · 2007 · дизель","o":"642950642.950642, 950642","n":220000,"b":"mb","f":"diesel","r":"","i":"/_blob/8d42c1fcb525665e00c768098fa9692e","k":85},{"id":"17/1-5","t":"Mercedes‑Benz M273.923","d":"GL-класс X164 · 2008 · 4.7 л · бензин","o":"A2730105200","n":240000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/4a20af7511b856048fbd8b7466043b58","k":8},{"id":"00001002V2","t":"Mercedes‑Benz 642.940","d":"GL-класс X164 · 2008 · 3.0 л · дизель","o":"—","n":250000,"b":"mb","f":"diesel","r":"","i":"/_blob/0a8276af7d4cb942d43ece6edd9f524d","k":99},{"id":"00010282V3","t":"Mercedes‑Benz M276","d":"GL-класс X166 · 2016 · 3.0 л · бензин","o":"276826","n":550000,"b":"mb","f":"petrol","r":"","i":"/_blob/7c81b585da651bb66a907ed0a75ed59d","k":49},{"id":"00010282V1","t":"Mercedes‑Benz M276","d":"GL-класс X166 · 2016 · 3.0 л · бензин","o":"276826","n":550000,"b":"mb","f":"petrol","r":"","i":"/_blob/e48a933bbe971d102a20f23dd7b45711","k":59},{"id":"00010281V3","t":"Mercedes‑Benz M274","d":"GLC-класс X253 · 2015 · 2.0 л · бензин","o":"274920","n":400000,"b":"mb","f":"petrol","r":"","i":"/_blob/a87fa4a2b4ba920b3adbeaf9c4d48589","k":57},{"id":"33210433420","t":"Mercedes‑Benz 254.920","d":"GLC-класс X254 · 2025 · 2.0 л · бензин","o":"254920","n":540000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/76b51a0d69c75017d5cb5bf8ece48d39","k":0},{"id":"11515","t":"Mercedes‑Benz M276","d":"GLC-класс X253 · 2016 · бензин","o":"276823","n":550000,"b":"mb","f":"petrol","r":"","i":"/_blob/2d61176c4158ccf3964fe51c45e33148","k":45},{"id":"00010282V4","t":"Mercedes‑Benz M276","d":"GLC-класс X253 · 2016 · 3.0 л · бензин","o":"276826","n":550000,"b":"mb","f":"petrol","r":"","i":"/_blob/ee007c22c9ab0bb15473aa8b45869069","k":50},{"id":"33210321","t":"Mercedes‑Benz GLC-класс X253 рестайлинг","d":"GLC-класс X253 рестайлинг · 2020 · 2.0 л · дизель","o":"654920","n":590000,"b":"mb","f":"diesel","r":"","i":"/_blob/347217f0463649bddba9df1e123a16ec","k":20},{"id":"00011515V4","t":"Mercedes‑Benz M276","d":"GLE-класс W166 · 2016 · 3.5 л · бензин","o":"276823","n":550000,"b":"mb","f":"petrol","r":"","i":"/_blob/0067f11cf8fe1d923bbd3235ba1cd44c","k":41},{"id":"21258638","t":"Mercedes‑Benz OM272","d":"GLK-класс X204 · 2010 · 3.0 л · бензин","o":"272948272","n":220000,"b":"mb","f":"petrol","r":"awd","i":"/_blob/20945507a7c73aa288d8e797703f3109","k":113},{"id":"00010217V2","t":"Mercedes‑Benz M272","d":"GLK-класс X204 · 2010 · 3.0 л · бензин","o":"272947","n":260000,"b":"mb","f":"petrol","r":"","i":"/_blob/ff172851a488a5697ca9178d455fc91c","k":53},{"id":"17/1-9","t":"Mercedes‑Benz OM651.912","d":"GLK-класс X204 рестайлинг · 2014 · 2.1 л · дизель","o":"651912","n":470000,"b":"mb","f":"diesel","r":"awd","i":"/_blob/34a2c665eee67c94459f011db26e0225","k":6},{"id":"00011515V3","t":"Mercedes‑Benz 276.823","d":"GLS-класс X166 · 2016 · бензин","o":"276823","n":550000,"b":"mb","f":"petrol","r":"","i":"/_blob/26d61b15fb91c2db6c01de53b47ae039","k":40},{"id":"00007170V1","t":"Mercedes‑Benz 642.950","d":"M-класс W164 · 2007 · дизель","o":"642950642.950642, 950642","n":220000,"b":"mb","f":"diesel","r":"","i":"/_blob/1948a29c24c170de6f12949cb30b857a","k":84},{"id":"1002","t":"Mercedes‑Benz 642.940","d":"M-класс W164 · 2008 · 3.0 л · дизель","o":"—","n":250000,"b":"mb","f":"diesel","r":"","i":"/_blob/b6b78155c63eb2f1679539942cf9e2e9","k":98},{"id":"10282","t":"Mercedes‑Benz M276","d":"M-класс W166 · 2015 · 3.0 л · бензин","o":"276826","n":550000,"b":"mb","f":"petrol","r":"","i":"/_blob/c7d1e1c2eb0bda1c2b6b07d23dca8914","k":58},{"id":"7170","t":"Mercedes‑Benz OM642.950","d":"R-класс W251 рестайлинг · 2008 · 3.0 л · дизель","o":"642950642.950642, 950642","n":220000,"b":"mb","f":"diesel","r":"","i":"/_blob/0322d56730540f4e613cccdbba09db08","k":83},{"id":"00010282V2","t":"Mercedes‑Benz M276","d":"R-класс · 2016 · 3.0 л · бензин","o":"276826","n":550000,"b":"mb","f":"petrol","r":"","i":"/_blob/8a42dc253cfe7d1dfd2ceb41d3f9df0a","k":48},{"id":"11939","t":"Mercedes‑Benz S-класс W220","d":"S-класс W220 · 2002 · бензин","o":"137970","n":100000,"b":"mb","f":"petrol","r":"","i":"/_blob/9414ed4568f1090399d7b389946db929","k":37},{"id":"33210139","t":"Mercedes‑Benz OM642","d":"S-класс W221 · 2007 · 3.0 л · дизель","o":"642930","n":200000,"b":"mb","f":"diesel","r":"","i":"/_blob/529e8e12bafe6199a4d395964695717e","k":26},{"id":"00001002V3","t":"Mercedes‑Benz 642.940","d":"S-класс W221 · 2008 · 3.0 л · дизель","o":"—","n":250000,"b":"mb","f":"diesel","r":"","i":"/_blob/0e3871fb428936efe0490f7cb8a587ce","k":100},{"id":"00011515V5","t":"Mercedes‑Benz M276","d":"S-класс W222/C217/A217 · 2016 · 3.5 л · бензин","o":"276823","n":550000,"b":"mb","f":"petrol","r":"","i":"/_blob/9d086b15d99edae96ef0f1535cbc0837","k":42},{"id":"00011078V3","t":"Mercedes‑Benz M177","d":"S-класс W222/C217/A217 · 2017 · 4.0 л · бензин","o":"177980","n":800000,"b":"mb","f":"petrol","r":"","i":"/_blob/377ce1f8c941fd4354742b30891612c9","k":47},{"id":"00007742V2","t":"Mercedes‑Benz M271","d":"SLK-класс R171 · 2005 · бензин","o":"271","n":121200,"b":"mb","f":"petrol","r":"","i":"/_blob/295d7d22577100ecdb11e9e88182bdba","k":70},{"id":"00001002V4","t":"Mercedes‑Benz 642.940","d":"Sprinter W906 · 2008 · 3.0 л · дизель","o":"—","n":250000,"b":"mb","f":"diesel","r":"","i":"/_blob/0299cc7ade75b38afed5f200828b5c39","k":101},{"id":"00007644V1","t":"Mercedes‑Benz Vaneo W414","d":"Vaneo W414 · 2002 · 1.6 л · бензин","o":"166","n":50500,"b":"mb","f":"petrol","r":"","i":"/_blob/3b87f84dac255650083843aa636ace80","k":78},{"id":"00012235V1","t":"Mercedes‑Benz 646.983","d":"Viano W639 · 2007 · дизель","o":"646983","n":170000,"b":"mb","f":"diesel","r":"","i":"/_blob/4e49cc6e155d589817b0e87d34b887ac","k":36},{"id":"00008300V1","t":"Toyota 2AR-FE","d":"Camry XV50 рестайлинг · 2015 · 2.5 л · бензин","o":"2AR","n":100000,"b":"toyota","f":"petrol","r":"","i":"/_blob/9965051b007e029922a98082720f367f","k":62},{"id":"00008299V1","t":"Toyota 2AR","d":"Camry XV50 рестайлинг · 2016 · 2.5 л · бензин","o":"2AR","n":100000,"b":"toyota","f":"petrol","r":"","i":"/_blob/dda83acabc3fbb3efd710a8421e0f48f","k":66},{"id":"12103","t":"Toyota 2AD-FHV","d":"RAV4 III · 2009 · 2.2 л · дизель","o":"2AD","n":20000,"b":"toyota","f":"diesel","r":"","i":"/_blob/e26dcd31c6c53d08ddf7b72d2b67bab5","k":43},{"id":"14150","t":"Toyota 1AD-FTV","d":"RAV4 IV · 2014 · 2.0 л · дизель","o":"5743877","n":50000,"b":"toyota","f":"diesel","r":"","i":"/_blob/071c2a331c20ba580175a3c4e7c725ec","k":27},{"id":"8300","t":"Toyota 2AR-FE","d":"RAV4 IV · 2015 · 2.5 л · бензин","o":"2AR","n":100000,"b":"toyota","f":"petrol","r":"","i":"/_blob/cbd1e1bfa1306d4cd8567fa5dc3ca164","k":61},{"id":"8299","t":"Toyota 2AR-FE","d":"RAV4 IV рестайлинг · 2018 · 2.5 л · бензин","o":"2AR","n":100000,"b":"toyota","f":"petrol","r":"","i":"/_blob/d9876ecc0bcdb19071fda697c6dd9924","k":65}];
+    const fmt = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽';
+    const E = RAW.map((x) => ({ brand: x.b, fuel: x.f, drives: x.r ? [x.r] : [], title: x.t, desc: x.d, short: x.d, oem: String(x.o).split(/[,;]\s*/)[0], sku: x.id, price: fmt(x.n), n: x.n, img: x.i, k: x.k, isNew: x.k < 12 }));
+    const fuelName = { petrol: 'Бензин', diesel: 'Дизель' };
+    const seg = (on) => 'height: 44px; padding: 0 20px; white-space: nowrap; border-radius: 10px; border: 0; font-size: 15px; font-weight: 600; ' + (on ? 'background: #FFFFFF; color: #111111; box-shadow: 0 1px 3px rgba(0,0,0,0.12)' : 'background: transparent; color: #555555');
+    const toggle = (k, v) => () => this.setState({ [k]: s[k] === v ? null : v, limit: 12 });
+    const brands = B.map((b) => {
+      const on = s.brand === b.id;
+      return { ...b, name: mob && b.id === 'mb' ? 'Mercedes' : b.name, count: E.filter((e) => e.brand === b.id).length + ' в наличии', on: on ? 'true' : 'false', pick: toggle('brand', b.id),
+        tile: 'height: 96px; padding: 0 20px; border-radius: 16px; display: flex; align-items: center; gap: 16px; text-align: left; min-width: 0; box-sizing: border-box; ' + (on ? 'border: 2px solid ' + A + '; background: #F3F5FE' : 'border: 1px solid #E6E6E3; background: #FFFFFF'),
+        badge: 'width: 60px; height: 60px; flex: none; border-radius: 50%; display: flex; align-items: center; justify-content: center; ' + (on ? 'background: ' + A : 'background: #F2F2EF'),
+        logoStyle: 'width: 36px; height: 36px; object-fit: contain; display: block; ' + (on ? 'filter: brightness(0) invert(1)' : '') };
+    });
+    const opt = (k, list) => list.map(([v, label]) => { const on = s[k] === v; return { label, on: on ? 'true' : 'false', seg: seg(on), pick: () => this.setState({ [k]: v, limit: 12 }) }; });
+    const items = E.filter((e) => (!s.brand || e.brand === s.brand) && (!s.fuel || e.fuel === s.fuel) && (!s.drive || e.drives.includes(s.drive))).sort((a, b) => s.sort === 'new' ? a.k - b.k : s.sort === 'asc' ? a.n - b.n : b.n - a.n).map((e) => ({ ...e, fuelLabel: fuelName[e.fuel] || 'Б/у', href: mob ? 'MobileProduct.dc.html' : 'Product.dc.html' }));
+    const shown = items.slice(0, s.limit);
+    const rest = items.length - shown.length;
+    const n = items.length;
+    const word = n % 10 === 1 && n % 100 !== 11 ? 'двигатель' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)) ? 'двигателя' : 'двигателей';
+    return {
+      vidRef, vid, brands, items: shown, empty: n === 0, hasMore: rest > 0, moreLabel: 'Показать ещё ' + Math.min(12, rest) + ' из ' + rest, more: () => this.setState({ limit: s.limit + 12 }), sortLabel: { new: 'Сначала новые', asc: 'Сначала дешевле', desc: 'Сначала дороже' }[s.sort], toggleSort: () => this.setState({ sort: { new: 'asc', asc: 'desc', desc: 'new' }[s.sort], limit: 12 }), countLabel: n + ' ' + word,
+      fuels: opt('fuel', [[null, 'Любое'], ['petrol', 'Бензин'], ['diesel', 'Дизель']]),
+      drives: opt('drive', [[null, 'Любой'], ['fwd', 'Передний'], ['rwd', 'Задний'], ['awd', 'Полный']]),
+      reset: () => this.setState({ brand: null, fuel: null, drive: null, limit: 12 })
+    };
+  }
+}
+</script>
+</body>
+</html>
