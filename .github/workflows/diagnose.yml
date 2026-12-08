@@ -27,7 +27,7 @@ jobs:
           for t in A AAAA NS; do echo "-- $t"; dig +short $t "$D"; done
           echo "-- www A"; dig +short A "www.$D"
           P=$(echo "$D" | awk -F. '{print $(NF-1)"."$NF}')
-          echo "== Основной домен $P"; echo "-- NS"; dig +short NS "$P"; echo "-- A"; dig +short A "$P"; echo "-- motor.$P"; dig +short A "motor.$P"
+          echo "== Основной домен $P"; echo "-- NS"; dig +short NS "$P"; echo "-- A"; dig +short A "$P"; echo "-- motor.$P"; dig +short A "motor.$P"; for ns in $(dig +short NS "$P"); do echo "-- $D у $ns"; dig +short A "$D" @$ns; done; echo "-- SOA"; dig +short SOA "$P" @$(dig +short NS "$P" | head -1)
           echo "-- IP сервера хостинга"; dig +short A "$HOST_IP"
           echo "== HTTP"; curl -sS -m 20 -o /dev/null -w "%{http_code} %{redirect_url}\n" "http://$D/" || true
           echo "== HTTPS"; curl -sS -m 20 -o /dev/null -w "%{http_code}\n" "https://$D/" || true
