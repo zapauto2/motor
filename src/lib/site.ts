@@ -1,6 +1,7 @@
 /** Настройки сайта. Всё, что зависит от бизнеса, задаётся переменными окружения (см. .env.example). */
 
-const env = (k: string, d = '') => (process.env[k] ?? d).trim();
+// Пустая переменная (например, не заполненная в GitHub) считается незаданной
+const env = (k: string, d = '') => (process.env[k] || d).trim();
 
 const phone = env('NEXT_PUBLIC_PHONE', '+330296342190');
 

@@ -62,6 +62,26 @@ docker run -p 3000:3000 --env-file .env motor
 
 > Переменные `NEXT_PUBLIC_*` (телефон, мессенджеры, Метрика) встраиваются при сборке — после их изменения пересоберите проект.
 
+## Автовыкладка на хостинг (GitHub Actions)
+
+Workflow `.github/workflows/deploy.yml` при каждом изменении в `main` (и раз в сутки) собирает сайт на GitHub и по SSH
+выкладывает его в папку проекта на хостинге, не трогая `.env` на сервере.
+
+В репозитории: **Settings → Secrets and variables → Actions**
+
+| Тип | Имя | Значение |
+|---|---|---|
+| Secret | `SSH_HOST` | сервер, например `vh155.hoster.by` |
+| Secret | `SSH_USER` | логин хостинга |
+| Secret | `SSH_PASSWORD` | пароль SSH |
+| Secret | `SSH_PORT` | необязательно, по умолчанию 22 |
+| Variable | `DEPLOY_PATH` | папка Node.js‑проекта на хостинге (полный путь) |
+| Variable | `RESTART_CMD` | необязательно: команда перезапуска приложения после выкладки |
+| Variable | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP`, `NEXT_PUBLIC_TELEGRAM`, `NEXT_PUBLIC_YM_ID`… | контакты и адрес сайта |
+| Variable | `FEED_URL` | фид — для ежедневного обновления снимка каталога |
+
+Секреты сервера (токен Telegram‑бота, `FEED_URL`, `REVALIDATE_SECRET`) храните в `.env` в папке проекта на хостинге.
+
 ## Команды
 
 | Команда | Что делает |

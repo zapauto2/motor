@@ -1,0 +1,119 @@
+name: Deploy
+
+# Сборка на GitHub и выкладка на хостинг по SSH.
+# Запускается при каждом изменении в main, вручную (Actions → Deploy → Run workflow)
+# и раз в сутки — чтобы свежие двигатели из фида попали в сборку и sitemap.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '17 1 * * *'
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # Контакты и адрес сайта — Settings → Secrets and variables → Actions → вкладка Variables
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL }}
+      NEXT_PUBLIC_PHONE: ${{ vars.NEXT_PUBLIC_PHONE }}
+      NEXT_PUBLIC_PHONE_DISPLAY: ${{ vars.NEXT_PUBLIC_PHONE_DISPLAY }}
+      NEXT_PUBLIC_WORK_HOURS: ${{ vars.NEXT_PUBLIC_WORK_HOURS }}
+      NEXT_PUBLIC_ADDRESS: ${{ vars.NEXT_PUBLIC_ADDRESS }}
+      NEXT_PUBLIC_WHATSAPP: ${{ vars.NEXT_PUBLIC_WHATSAPP }}
+      NEXT_PUBLIC_TELEGRAM: ${{ vars.NEXT_PUBLIC_TELEGRAM }}
+      NEXT_PUBLIC_YM_ID: ${{ vars.NEXT_PUBLIC_YM_ID }}
+      NEXT_PUBLIC_LEGAL_NAME: ${{ vars.NEXT_PUBLIC_LEGAL_NAME }}
+      NEXT_PUBLIC_LEGAL_EMAIL: ${{ vars.NEXT_PUBLIC_LEGAL_EMAIL }}
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Обновить снимок каталога из фида
+        if: ${{ vars.FEED_URL != '' }}
+        continue-on-error: true
+        env:
+          FEED_URL: ${{ vars.FEED_URL }}
+        run: npm run feed:snapshot
+
+      - run: npm test
+
+      - name: Сборка
+        run: BUILD_STANDALONE=1 npm run build
+
+      - name: Собрать пакет для хостинга
+        run: |
+          mkdir -p deploy/.next
+          cp -r .next/standalone/. deploy/
+          cp -r .next/static deploy/.next/static
+          cp -r public deploy/public
+          cp server.cjs .env.example deploy/
+          rm -f deploy/server.js deploy/.env
+          tar -czf site.tgz -C deploy .
+          ls -lh site.tgz
+
+      - name: Проверить настройки доступа
+        id: cfg
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          missing=""
+          [ -n "$SSH_HOST" ] || missing="$missing SSH_HOST"
+          [ -n "$SSH_USER" ] || missing="$missing SSH_USER"
+          [ -n "$SSH_PASSWORD" ] || missing="$missing SSH_PASSWORD"
+          [ -n "$DEPLOY_PATH" ] || missing="$missing DEPLOY_PATH"
+          if [ -n "$missing" ]; then
+            echo "::warning::Выкладка пропущена — не заданы:$missing (Settings → Secrets and variables → Actions)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Выложить на хостинг
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          RESTART_CMD: ${{ vars.RESTART_CMD }}
+        run: |
+          sudo apt-get install -y -qq sshpass > /dev/null
+          SSH="sshpass -e ssh -p $SSH_PORT -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 $SSH_USER@$SSH_HOST"
+          # Загружаем архив, распаковываем во временную папку и подменяем файлы сайта.
+          # .env и другие файлы, созданные на сервере, не трогаем.
+          $SSH "mkdir -p '$DEPLOY_PATH' && cat > '$DEPLOY_PATH/.site.tgz'" < site.tgz
+          $SSH "set -e
+            cd '$DEPLOY_PATH'
+            rm -rf .deploy-new && mkdir .deploy-new
+            tar -xzf .site.tgz -C .deploy-new
+            rm -rf .next node_modules public
+            mv .deploy-new/.next .deploy-new/node_modules .deploy-new/public .
+            mv -f .deploy-new/server.cjs .deploy-new/package.json .deploy-new/.env.example .
+            rm -rf .deploy-new .site.tgz
+            mkdir -p tmp && touch tmp/restart.txt
+            ${RESTART_CMD:-true}
+            echo 'Файлы обновлены'"
+
+      - name: Проверить сайт
+        if: ${{ steps.cfg.outputs.ready == 'true' && vars.NEXT_PUBLIC_SITE_URL != '' }}
+        continue-on-error: true
+        run: |
+          sleep 15
+          curl -fsS -o /dev/null -w "Главная: %{http_code}\n" "${{ vars.NEXT_PUBLIC_SITE_URL }}/"
