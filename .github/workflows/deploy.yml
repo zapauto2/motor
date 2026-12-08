@@ -115,7 +115,7 @@ jobs:
               # проекта (npm start → node server.cjs), pm2 сразу поднимает новую версию.
               DIR=\$(pwd -P); N=0
               for p in \$(pgrep -u \$(id -u) -f 'server.cjs|npm' || true); do
-                [ \"\$(readlink /proc/\$p/cwd 2>/dev/null)\" = \"\$DIR\" ] && kill \$p 2>/dev/null && N=\$((N+1)) || true
+                [ \$p != \$\$ ] && [ \"\$(readlink /proc/\$p/cwd 2>/dev/null)\" = \"\$DIR\" ] && kill \$p 2>/dev/null && N=\$((N+1)) || true
               done
               echo \"Перезапуск: остановлено процессов \$N (pm2 запустит заново)\"
             fi"
