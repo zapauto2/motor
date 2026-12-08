@@ -809,14 +809,14 @@
  },
  {
   "sku": "17/1-2",
-  "title": "Mercedes‑Benz OM270.910",
+  "title": "Mercedes‑Benz M270.910",
   "sourceTitle": "Двигатель 1.6 бензин W117 2013",
   "brand": "mb",
   "make": "Mercedes-Benz",
   "model": "CLA-класс",
   "generation": "C117/X117",
   "generationYears": "2013—2016",
-  "code": "OM270.910",
+  "code": "M270.910",
   "oem": "270910",
   "oemAll": [
    "270910"
@@ -862,7 +862,7 @@
   "condition": "Б/у",
   "price": 210000,
   "rank": 11,
-  "slug": "mercedes-benz-om270-910-17-1-2"
+  "slug": "mercedes-benz-m270-910-17-1-2"
  },
  {
   "sku": "33210432299",
@@ -1154,14 +1154,14 @@
  },
  {
   "sku": "33210353",
-  "title": "Mercedes‑Benz OM166.940",
+  "title": "Mercedes‑Benz M166.940",
   "sourceTitle": "Двигатель 166940 1.4i бензин W168",
   "brand": "mb",
   "make": "Mercedes-Benz",
   "model": "A-класс",
   "generation": "W168",
   "generationYears": "1997—2001",
-  "code": "OM166.940",
+  "code": "M166.940",
   "oem": "166940",
   "oemAll": [
    "166940"
@@ -1192,7 +1192,7 @@
   "condition": "Б/у",
   "price": 15000,
   "rank": 18,
-  "slug": "mercedes-benz-om166-940-33210353"
+  "slug": "mercedes-benz-m166-940-33210353"
  },
  {
   "sku": "33210342",
@@ -1675,14 +1675,14 @@
  },
  {
   "sku": "21258631V1",
-  "title": "Mercedes‑Benz OM272",
+  "title": "Mercedes‑Benz M272",
   "sourceTitle": "Двигатель 272 3.0 бензин W212 2010",
   "brand": "mb",
   "make": "Mercedes-Benz",
   "model": "E-класс",
   "generation": "W212/S212/C207/A207",
   "generationYears": "2009—2013",
-  "code": "OM272",
+  "code": "M272",
   "oem": "272948",
   "oemAll": [
    "272948"
@@ -1725,7 +1725,7 @@
   "condition": "Б/у",
   "price": 240000,
   "rank": 28,
-  "slug": "mercedes-benz-om272-21258631v1"
+  "slug": "mercedes-benz-m272-21258631v1"
  },
  {
   "sku": "21258631V2",
@@ -1783,14 +1783,14 @@
  },
  {
   "sku": "13497",
-  "title": "Mercedes‑Benz OM264",
+  "title": "Mercedes‑Benz M264",
   "sourceTitle": "Двигатель 264915 1.6 W205 2018 б/у",
   "brand": "mb",
   "make": "Mercedes-Benz",
   "model": "C-класс",
   "generation": "W205/S205/C205/A205",
   "generationYears": "2014—2018",
-  "code": "OM264",
+  "code": "M264",
   "oem": "264915",
   "oemAll": [
    "264915"
@@ -1824,7 +1824,7 @@
   "condition": "Б/у",
   "price": 430000,
   "rank": 30,
-  "slug": "mercedes-benz-om264-13497"
+  "slug": "mercedes-benz-m264-13497"
  },
  {
   "sku": "00013497V1",
@@ -4372,14 +4372,14 @@
  },
  {
   "sku": "7426",
-  "title": "Mercedes‑Benz OM282",
+  "title": "Mercedes‑Benz M282",
   "sourceTitle": "Двигатель 282.914 Mercedes A W177 2018 б/у",
   "brand": "mb",
   "make": "Mercedes-Benz",
   "model": "CLA-класс",
   "generation": "C118/X118",
   "generationYears": "2019—2023",
-  "code": "OM282",
+  "code": "M282",
   "oem": "282914",
   "oemAll": [
    "282914"
@@ -4414,7 +4414,7 @@
   "condition": "Б/у",
   "price": 300000,
   "rank": 86,
-  "slug": "mercedes-benz-om282-7426"
+  "slug": "mercedes-benz-m282-7426"
  },
  {
   "sku": "7427",
@@ -4464,14 +4464,14 @@
  },
  {
   "sku": "7456",
-  "title": "Mercedes‑Benz OM264",
+  "title": "Mercedes‑Benz M264",
   "sourceTitle": "Двигатель 264910 1.6 бензин W205 2018",
   "brand": "mb",
   "make": "Mercedes-Benz",
   "model": "C-класс",
   "generation": "W205/S205/C205/A205",
   "generationYears": "2014—2018",
-  "code": "OM264",
+  "code": "M264",
   "oem": "264910",
   "oemAll": [
    "264910"
@@ -4504,7 +4504,7 @@
   "condition": "Б/у",
   "price": 350000,
   "rank": 88,
-  "slug": "mercedes-benz-om264-7456"
+  "slug": "mercedes-benz-m264-7456"
  },
  {
   "sku": "7570",
@@ -5553,14 +5553,14 @@
  },
  {
   "sku": "21258638",
-  "title": "Mercedes‑Benz OM272",
+  "title": "Mercedes‑Benz M272",
   "sourceTitle": "Двигатель Mercedes GLK X204 3.0 бензин",
   "brand": "mb",
   "make": "Mercedes-Benz",
   "model": "GLK-класс",
   "generation": "X204",
   "generationYears": "2008—2012",
-  "code": "OM272",
+  "code": "M272",
   "oem": "272948272",
   "oemAll": [
    "272948272"
@@ -5592,7 +5592,7 @@
   "condition": "Б/у",
   "price": 220000,
   "rank": 113,
-  "slug": "mercedes-benz-om272-21258638"
+  "slug": "mercedes-benz-m272-21258638"
  },
  {
   "sku": "19174302",

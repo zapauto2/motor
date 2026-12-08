@@ -262,6 +262,17 @@ export function Catalog({ cards }: { cards: Card[] }) {
         </div>
       )}
 
+      {n > 0 && f.brand && f.brand !== 'mb' && (
+        <div className="order-note">
+          <span>
+            Нужен другой мотор <b>{BRANDS[f.brand as keyof typeof BRANDS]?.short}</b>? Привезём под заказ из США — пришлите VIN.
+          </span>
+          <a href="#vin" className="btn btn-outline">
+            Подбор по VIN
+          </a>
+        </div>
+      )}
+
       {rest > 0 && (
         <div className="more-wrap">
           <button type="button" className="btn btn-outline" onClick={() => setLimit((l) => l + PAGE)}>

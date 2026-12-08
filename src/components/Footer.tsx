@@ -7,6 +7,7 @@ export function Footer() {
       <span>
         © {new Date().getFullYear()} {site.name} Контрактные двигатели
       </span>
+      {!site.legalName.startsWith('[') && <span>{site.legalName}</span>}
       <span>
         {site.address ? `${site.address} · ` : ''}
         <a href={telHref}>{site.phoneDisplay}</a> · <Link href="/privacy">Политика конфиденциальности</Link>

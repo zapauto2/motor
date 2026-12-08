@@ -44,7 +44,38 @@ const FAQ = [
   },
   {
     q: 'Как оплатить и получить?',
-    a: 'Оплата наличными, картой или по безналу. Про доставку в ваш город расскажет менеджер — подберём удобный вариант.',
+    a: 'Оплата наличными, картой или по безналу. Двигатель можно забрать со склада или получить транспортной компанией в своём городе — срок и стоимость доставки посчитаем заранее.',
+  },
+  {
+    q: 'Что входит в комплект?',
+    a: 'Комплектация у каждого мотора своя и указана в описании карточки: с навесным или без. Перед покупкой пришлём фото со всех сторон, чтобы вы точно знали, что получите.',
+  },
+  {
+    q: 'Как проверить двигатель при получении?',
+    a: 'Сверьте номер двигателя и OEM с карточкой, осмотрите корпус на трещины и следы ремонта, проверьте свободное вращение коленвала. После установки у вас есть 14 дней на проверку — если мотор неисправен, вернём деньги.',
+  },
+  {
+    q: 'Нужного двигателя нет в каталоге. Что делать?',
+    a: 'Пришлите VIN или код двигателя. Проверим поступления и привезём под заказ — особенно это касается Toyota, Lexus и Chevrolet: в каталоге только часть моторов, которые мы можем привезти.',
+  },
+];
+
+const TERMS = [
+  {
+    t: 'Гарантия 14 дней',
+    d: 'На установку и проверку. Если мотор не подошёл или оказался неисправен — вернём деньги в течение 14 дней.',
+  },
+  {
+    t: 'Проверка до покупки',
+    d: 'Бесплатно сверим совместимость по VIN, пришлём фото и видео, мотор можно осмотреть на складе вместе со своим мастером.',
+  },
+  {
+    t: 'Доставка по всей России',
+    d: 'Упаковываем на поддон и отправляем транспортной компанией в ваш город. Срок и стоимость доставки скажем до оплаты.',
+  },
+  {
+    t: 'Удобная оплата',
+    d: 'Наличными, картой или по безналичному расчёту — в том числе для автосервисов и организаций.',
   },
 ];
 
@@ -53,6 +84,21 @@ export default async function Home() {
   const cards = engines.map((e) => toCard(e, site.newCount));
   const wa = whatsappHref('Здравствуйте! Помогите подобрать двигатель.');
   const tg = telegramHref();
+
+  // Самые частые коды моторов Mercedes в наличии — для блока о марке и быстрых ссылок
+  const mbCodes = Object.entries(
+    engines
+      .filter((e) => e.brand === 'mb' && e.code)
+      .reduce<Record<string, number>>((acc, e) => {
+        const c = e.code.split('.')[0];
+        acc[c] = (acc[c] || 0) + 1;
+        return acc;
+      }, {}),
+  )
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 16)
+    .map(([c]) => c);
+  const mbCount = engines.filter((e) => e.brand === 'mb').length;
 
   const faqLd = {
     '@context': 'https://schema.org',
@@ -130,6 +176,39 @@ export default async function Home() {
           </div>
         </section>
 
+        <section id="terms" className="container section" style={{ scrollMarginTop: 80 }}>
+          <h2 className="h2">Гарантия, доставка и оплата</h2>
+          <p className="lead-text">Покупать двигатель дистанционно не страшно — вот что мы гарантируем каждому покупателю.</p>
+          <div className="terms">
+            {TERMS.map((x) => (
+              <div key={x.t} className="term">
+                <b>{x.t}</b>
+                <p>{x.d}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section id="order" className="container section" style={{ scrollMarginTop: 80 }}>
+          <div className="order">
+            <div>
+              <h2 className="h2">Toyota, Lexus, Chevrolet — привезём под заказ</h2>
+              <p>
+                Основной склад — моторы Mercedes‑Benz, но двигатели Toyota, Lexus и Chevrolet мы тоже возим из США. Если нужного
+                нет в каталоге, пришлите VIN или код двигателя — найдём подходящий мотор, сообщим цену и срок поставки.
+              </p>
+              <div className="order-links">
+                <a href="/?brand=toyota#catalog">Toyota в наличии</a>
+                <a href="/?brand=lexus#catalog">Lexus в наличии</a>
+                <a href="/?brand=chevrolet#catalog">Chevrolet в наличии</a>
+              </div>
+            </div>
+            <a href="#vin" className="btn btn-primary">
+              Заказать подбор по VIN
+            </a>
+          </div>
+        </section>
+
         <section id="delivery" className="container section" style={{ scrollMarginTop: 80 }}>
           <h2 className="h2">Как мы привозим двигатели</h2>
           <p className="lead-text">От аукциона до нашего склада — каждый мотор проходит один и тот же путь.</p>
@@ -151,6 +230,30 @@ export default async function Home() {
               ))}
             </ol>
           </div>
+        </section>
+
+        <section id="mercedes" className="container section" style={{ scrollMarginTop: 80 }}>
+          <h2 className="h2">Контрактные двигатели Mercedes‑Benz</h2>
+          <div className="seo-text">
+            <p>
+              Сейчас в наличии {mbCount} {plural(mbCount, 'двигатель', 'двигателя', 'двигателей')} Mercedes‑Benz — бензиновые и
+              дизельные, для A, B, C, E, S‑класса, CLA, CLS, GLK, GLC, GLE, ML, GL, GLS, Viano и Sprinter. Моторы сняты с автомобилей из США с
+              небольшим пробегом: у каждого указан год, пробег, OEM‑номер и автомобиль‑донор.
+            </p>
+            <p>
+              Найдите двигатель по коду — M271, M272, M274, M276, M264, M270, OM642, OM651 — или по модели автомобиля. Если не
+              уверены в коде, менеджер бесплатно сверит совместимость по VIN и подберёт мотор с нужной модификацией и креплениями.
+            </p>
+          </div>
+          {mbCodes.length > 0 && (
+            <div className="code-links">
+              {mbCodes.map((c) => (
+                <a key={c} href={`/?brand=mb&q=${encodeURIComponent(c)}#catalog`}>
+                  Двигатель {c}
+                </a>
+              ))}
+            </div>
+          )}
         </section>
 
         <section id="faq" className="container section" style={{ scrollMarginTop: 80 }}>

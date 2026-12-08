@@ -250,6 +250,8 @@ export function normalizeAd(ad: RawAd, rank: number): Omit<Engine, 'slug'> | nul
   const oemAll = cleanOem(str(ad.OEM) || li['Номер запчасти'] || '', li['Номер запчасти'] || '');
   const oem = oemAll[0] || '';
   const fuel = inferFuel(`${engineLi} ${main} ${sourceTitle}`, code, oem, brand);
+  // Бензиновые моторы Mercedes (серии 1xx/2xx) — это M, а не OM: «OM272» в объявлении — опечатка
+  if (brand === 'mb' && fuel === 'petrol' && /^OM[12]\d{2}/.test(code)) code = code.slice(1);
 
   const model = str(ad.Model);
   const { gen, years } = splitYears(str(ad.Generation));
