@@ -109,8 +109,16 @@ jobs:
             rm -rf .deploy-new .site.tgz
             rm -f motor-hosting.zip index.html package-lock.json
             mkdir -p tmp && touch tmp/restart.txt
-            ${RESTART_CMD:-true}
-            echo 'Файлы обновлены'"
+            echo 'Файлы обновлены'
+            if [ -n \"$RESTART_CMD\" ]; then $RESTART_CMD; else
+              # Панель держит приложение в pm2 с автоперезапуском: завершаем процессы этого
+              # проекта (npm start → node server.cjs), pm2 сразу поднимает новую версию.
+              DIR=\$(pwd -P); N=0
+              for p in \$(pgrep -u \$(id -u) -f 'server.cjs|npm' || true); do
+                [ \"\$(readlink /proc/\$p/cwd 2>/dev/null)\" = \"\$DIR\" ] && kill \$p 2>/dev/null && N=\$((N+1)) || true
+              done
+              echo \"Перезапуск: остановлено процессов \$N (pm2 запустит заново)\"
+            fi"
 
       - name: Проверить сайт
         if: ${{ steps.cfg.outputs.ready == 'true' && vars.NEXT_PUBLIC_SITE_URL != '' }}
