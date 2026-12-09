@@ -19,7 +19,7 @@ export const site = {
   /** Ник в Telegram без @. Пусто — кнопка скрыта. */
   telegram: env('NEXT_PUBLIC_TELEGRAM').replace(/^@/, ''),
   /** Счётчик Яндекс Метрики */
-  metrikaId: env('NEXT_PUBLIC_YM_ID', '114954831'),
+  metrikaId: env('NEXT_PUBLIC_YM_ID', '114972794'),
   /** Сколько свежих позиций фида помечать «Новинка» */
   newCount: Number(env('NEW_COUNT', '12')) || 12,
   /** Оператор персональных данных для политики конфиденциальности */

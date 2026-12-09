@@ -1,7 +1,7 @@
 import Script from 'next/script';
 import { site } from '@/lib/site';
 
-/** Яндекс Метрика (счётчик по умолчанию 114954831, можно заменить через NEXT_PUBLIC_YM_ID). */
+/** Яндекс Метрика (счётчик по умолчанию 114972794, можно заменить через NEXT_PUBLIC_YM_ID). */
 export function Metrika() {
   if (!/^\d+$/.test(site.metrikaId)) return null;
   const id = site.metrikaId;
