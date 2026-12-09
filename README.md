@@ -55,8 +55,8 @@ Docker:
 ```bash
 docker build -t motor \
   --build-arg NEXT_PUBLIC_SITE_URL=https://ваш-домен.ru \
-  --build-arg NEXT_PUBLIC_WHATSAPP=79990000000 \
-  --build-arg NEXT_PUBLIC_TELEGRAM=username .
+  --build-arg NEXT_PUBLIC_WHATSAPP_NUMBER=79990000000 \
+  --build-arg NEXT_PUBLIC_TELEGRAM_CONTACT=username .
 docker run -p 3000:3000 --env-file .env motor
 ```
 
@@ -77,7 +77,7 @@ Workflow `.github/workflows/deploy.yml` при каждом изменении �
 | Secret | `SSH_PORT` | необязательно, по умолчанию 22 |
 | Variable | `DEPLOY_PATH` | папка Node.js‑проекта на хостинге (полный путь) |
 | Variable | `RESTART_CMD` | необязательно: команда перезапуска приложения после выкладки |
-| Variable | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_WHATSAPP`, `NEXT_PUBLIC_TELEGRAM`, `NEXT_PUBLIC_YM_ID`… | контакты и адрес сайта |
+| Variable | `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_YM_ID`… | контакты и адрес сайта |
 | Variable | `FEED_URL` | фид — для ежедневного обновления снимка каталога |
 
 Секреты сервера (токен Telegram‑бота, `FEED_URL`, `REVALIDATE_SECRET`) храните в `.env` в папке проекта на хостинге.

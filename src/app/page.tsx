@@ -83,7 +83,7 @@ export default async function Home() {
   const engines = await getEngines();
   const cards = engines.map((e) => toCard(e, site.newCount));
   const wa = whatsappHref('Здравствуйте! Помогите подобрать двигатель.');
-  const tg = telegramHref();
+  const tg = telegramHref('Здравствуйте! Помогите подобрать двигатель.');
 
   // Самые частые коды моторов Mercedes в наличии — для блока о марке и быстрых ссылок
   const mbCodes = Object.entries(

@@ -9,7 +9,7 @@ import { TrackLink } from './TrackLink';
  */
 export function ContactDock({ message }: { message?: string }) {
   const wa = whatsappHref(message ?? 'Здравствуйте! Подскажите по двигателю.');
-  const tg = telegramHref();
+  const tg = telegramHref(message ?? 'Здравствуйте! Подскажите по двигателю.');
   return (
     <>
       <div className="float" aria-label="Быстрая связь">

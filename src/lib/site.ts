@@ -15,9 +15,9 @@ export const site = {
   hours: env('NEXT_PUBLIC_WORK_HOURS', 'Ежедневно 9:00–21:00'),
   address: env('NEXT_PUBLIC_ADDRESS', ''),
   /** Номер WhatsApp только цифрами, например 79991234567. Пусто — кнопка скрыта. */
-  whatsapp: env('NEXT_PUBLIC_WHATSAPP').replace(/\D/g, ''),
+  whatsapp: env('NEXT_PUBLIC_WHATSAPP_NUMBER', phone).replace(/\D/g, ''),
   /** Ник в Telegram без @. Пусто — кнопка скрыта. */
-  telegram: env('NEXT_PUBLIC_TELEGRAM').replace(/^@/, ''),
+  telegram: env('NEXT_PUBLIC_TELEGRAM_CONTACT', phone).replace(/^@/, ''),
   /** Счётчики Яндекс Метрики (через запятую) */
   metrikaIds: env('NEXT_PUBLIC_YM_ID', '114972794,114973376')
     .split(/[\s,]+/)
@@ -38,10 +38,10 @@ export function whatsappHref(text?: string): string | null {
 
 export function telegramHref(text?: string): string | null {
   if (!site.telegram) return null;
-  // Telegram не умеет подставлять текст в личный чат по нику, текст уходит через share-ссылку только в группы,
-  // поэтому для личного чата просто открываем диалог.
-  void text;
-  return `https://t.me/${site.telegram}`;
+  // Номер телефона → t.me/+7…, ник → t.me/nick. Текст подставляется в поле сообщения (?text=)
+  const isPhone = /^\+?[\d\s()-]+$/.test(site.telegram);
+  const target = isPhone ? `+${site.telegram.replace(/\D/g, '')}` : site.telegram;
+  return `https://t.me/${target}${text ? `?text=${encodeURIComponent(text)}` : ''}`;
 }
 
 export function formatPrice(n: number): string {

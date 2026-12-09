@@ -49,10 +49,11 @@ export default async function EnginePage({ params }: Params) {
 
   const ov = getOverride(e.sku);
   const brand = BRANDS[e.brand];
-  const msg = `Здравствуйте! Интересует двигатель ${e.title}, арт. ${e.sku}${e.oem ? `, OEM ${e.oem}` : ''}.`;
+  const link = `${site.url}/engine/${e.slug}`;
+  const msg = `Здравствуйте! Интересует двигатель ${e.title}, артикул ${e.sku}${e.oem ? `, OEM ${e.oem}` : ''}. ${link}`;
   const wa = whatsappHref(msg);
-  const waVideo = whatsappHref(`${msg} Пришлите, пожалуйста, видео работы.`);
-  const tg = telegramHref();
+  const waVideo = whatsappHref(`Здравствуйте! Пришлите, пожалуйста, видео работы двигателя ${e.title}, артикул ${e.sku}. ${link}`);
+  const tg = telegramHref(msg);
   const similar = similarEngines(all, e).map((x) => toCard(x, site.newCount));
 
   const specs: { k: string; v: string }[] = [
