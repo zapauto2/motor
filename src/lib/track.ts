@@ -14,9 +14,9 @@ declare global {
  */
 export function track(goal: string, params?: Record<string, unknown>) {
   if (typeof window === 'undefined') return;
-  const id = Number(process.env.NEXT_PUBLIC_YM_ID || '114972794');
+  const ids = (process.env.NEXT_PUBLIC_YM_ID || '114972794,114973376').split(/[\s,]+/).map(Number).filter(Boolean);
   try {
-    if (id && window.ym) window.ym(id, 'reachGoal', goal, params);
+    if (window.ym) for (const id of ids) window.ym(id, 'reachGoal', goal, params);
     window.dataLayer?.push({ event: goal, ...params });
   } catch {
     /* аналитика не должна ломать сайт */

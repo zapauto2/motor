@@ -18,8 +18,10 @@ export const site = {
   whatsapp: env('NEXT_PUBLIC_WHATSAPP').replace(/\D/g, ''),
   /** Ник в Telegram без @. Пусто — кнопка скрыта. */
   telegram: env('NEXT_PUBLIC_TELEGRAM').replace(/^@/, ''),
-  /** Счётчик Яндекс Метрики */
-  metrikaId: env('NEXT_PUBLIC_YM_ID', '114972794'),
+  /** Счётчики Яндекс Метрики (через запятую) */
+  metrikaIds: env('NEXT_PUBLIC_YM_ID', '114972794,114973376')
+    .split(/[\s,]+/)
+    .filter((x) => /^\d+$/.test(x)),
   /** Сколько свежих позиций фида помечать «Новинка» */
   newCount: Number(env('NEW_COUNT', '12')) || 12,
   /** Оператор персональных данных для политики конфиденциальности */
