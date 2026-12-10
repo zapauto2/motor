@@ -1,0 +1,17 @@
+name: Metrika check
+on:
+  workflow_dispatch:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
+      - run: node scripts/metrika-check.cjs "${{ vars.NEXT_PUBLIC_SITE_URL }}/"
+      - name: Заголовки и код в HTML
+        run: |
+          curl -sSI "${{ vars.NEXT_PUBLIC_SITE_URL }}/" | head -20
+          curl -sS "${{ vars.NEXT_PUBLIC_SITE_URL }}/" | grep -o "<head>.\{0,300\}" | head -c 400; echo
