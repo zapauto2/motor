@@ -7,21 +7,15 @@ import { MetrikaHits } from './MetrikaHits';
  * Счётчики: NEXT_PUBLIC_YM_ID (через запятую), по умолчанию 114972794 и 114973376.
  */
 function code(ids: string[]) {
-  const tag = `https://mc.yandex.ru/metrika/tag.js?id=${ids[0]}`;
-  const init = ids
-    .map(
-      (id) =>
-        `ym(${id}, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});`,
-    )
-    .join('\n');
-  return `window.dataLayer = window.dataLayer || [];
-(function(m,e,t,r,i,k,a){
+  // Ровно тот код, что выдаёт Метрика, — отдельно для каждого счётчика: у каждого свой tag.js?id=…
+  const one = (id: string) => `(function(m,e,t,r,i,k,a){
   m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
   m[i].l=1*new Date();
   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
-})(window, document,'script','${tag}', 'ym');
-${init}`;
+})(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=${id}', 'ym');
+ym(${id}, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});`;
+  return `window.dataLayer = window.dataLayer || [];\n${ids.map(one).join('\n')}`;
 }
 
 /** Код счётчика — в <head> */
