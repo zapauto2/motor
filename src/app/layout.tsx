@@ -1,7 +1,7 @@
 import '@fontsource-variable/onest';
 import './globals.css';
 import type { Metadata, Viewport } from 'next';
-import { Metrika } from '@/components/Metrika';
+import { MetrikaBody, MetrikaHead } from '@/components/Metrika';
 import { site } from '@/lib/site';
 
 export const metadata: Metadata = {
@@ -25,9 +25,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ru">
+      <head>
+        <MetrikaHead />
+      </head>
       <body>
         {children}
-        <Metrika />
+        <MetrikaBody />
       </body>
     </html>
   );

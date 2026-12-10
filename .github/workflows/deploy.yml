@@ -124,3 +124,4 @@ jobs:
         run: |
           sleep 15
           curl -fsS -o /dev/null -w "Главная: %{http_code}\n" "${{ vars.NEXT_PUBLIC_SITE_URL }}/"
+          curl -fsS "${{ vars.NEXT_PUBLIC_SITE_URL }}/" | grep -o "ym([0-9]*, 'init'" | sort -u | sed 's/^/Метрика: /' || echo "Метрика: код не найден"
