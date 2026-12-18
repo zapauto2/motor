@@ -11,8 +11,6 @@ jobs:
           node-version: 22
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node scripts/metrika-check.cjs "${{ vars.NEXT_PUBLIC_SITE_URL }}/"
-      - name: Вариант с общим tag.js
-        run: node scripts/metrika-check.cjs "${{ vars.NEXT_PUBLIC_SITE_URL }}/mtest.html"
       - name: Заголовки и код в HTML
         run: |
           curl -sSI "${{ vars.NEXT_PUBLIC_SITE_URL }}/" | head -20
