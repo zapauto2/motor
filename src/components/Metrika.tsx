@@ -11,7 +11,7 @@ function code(ids: string[]) {
   // проверено на живом сайте, что с ним хиты и Вебвизор идут в оба счётчика.
   // С отдельными tag.js?id=… на одной странице данные получал только один счётчик.
   const init = (id: string) =>
-    `ym(${id}, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});`;
+    `ym(${id}, 'init', {webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});`;
   return `window.dataLayer = window.dataLayer || [];
 (function(m,e,t,r,i,k,a){
   m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
