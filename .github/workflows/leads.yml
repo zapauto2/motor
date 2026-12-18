@@ -28,11 +28,14 @@ jobs:
             echo '== почта на сервере'; for s in /usr/sbin/sendmail /usr/lib/sendmail \$(command -v sendmail); do [ -x \$s ] && echo \"sendmail: \$s\"; done
             echo '== файлы логов'; ls -la ~/.pm2/logs 2>/dev/null; ls ~/logs 2>/dev/null | head
             F=\$(mktemp)
-            cat ~/.pm2/logs/*out*.log ~/.pm2/logs/*.log* ~/logs/* 2>/dev/null | grep -a -o '\[lead\] {.*}' | sed 's/^\[lead\] //' | sort -u > \$F
+            zcat -f ~/.pm2/logs/* 2>/dev/null | grep -a -o '\[lead\] {.*}' | sed 's/^\[lead\] //' | sort -u > \$F
             [ -f leads.jsonl ] && cat leads.jsonl >> \$F
             sort -u \$F -o \$F; cp \$F leads.jsonl; chmod 600 leads.jsonl
             echo \"== заявок найдено: \$(wc -l < leads.jsonl)\"
             echo '== даты и типы (без телефонов):'; sed -E 's/.*\"type\":\"([a-z]+)\".*\"at\":\"([^\"]+)\".*/\2  \1/' leads.jsonl | sort
+            echo '== отправки форм в access-логах (POST /api/lead: дата, код ответа):'; zcat -f ~/logs/*access* 2>/dev/null | grep -a 'POST /api/lead' | awk '{print \$4, \$9}' | sort | tail -60
+            echo '== всего POST /api/lead:'; zcat -f ~/logs/*access* 2>/dev/null | grep -a -c 'POST /api/lead'
+            echo '== что пишет сайт в лог (без заявок):'; zcat -f ~/.pm2/logs/* 2>/dev/null | grep -a -v '\[lead\]' | sort | uniq -c | sort -rn | head -15
             echo '== ошибки доставки:'; grep -a -h 'канал не сработал' ~/.pm2/logs/*.log 2>/dev/null | tail -5
             if [ '$SEND' = 'true' ] && [ -n '$LEAD_EMAIL' ] && [ -s leads.jsonl ]; then
               SM=\$(for s in /usr/sbin/sendmail /usr/lib/sendmail; do [ -x \$s ] && echo \$s && break; done)
