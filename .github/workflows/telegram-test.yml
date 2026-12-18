@@ -7,6 +7,18 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
+      - name: Бот
+        env:
+          T: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          C: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          [ -n "$T" ] || { echo 'Секрет TELEGRAM_BOT_TOKEN не задан'; exit 0; }
+          echo "Длина токена: ${#T}, формат: $(echo "$T" | grep -qE '^[0-9]+:[A-Za-z0-9_-]{30,}$' && echo верный || echo 'НЕВЕРНЫЙ (пробелы или лишние символы?)')"
+          echo "getMe: $(curl -s "https://api.telegram.org/bot$T/getMe" | jq -c '{ok, description, bot: .result.username}')"
+          echo "webhook: $(curl -s "https://api.telegram.org/bot$T/getWebhookInfo" | jq -c '{ok, url_set: (.result.url != ""), pending: .result.pending_update_count}')"
+          U=$(curl -s "https://api.telegram.org/bot$T/getUpdates")
+          echo "getUpdates: $(echo "$U" | jq -c '{ok, description, updates: (.result|length?), chats: ([.result[]? | (.message // .edited_message // .channel_post // .my_chat_member).chat | {type, title}] | unique)}')"
+          [ -n "$C" ] && echo 'Секрет TELEGRAM_CHAT_ID: задан' || echo 'Секрет TELEGRAM_CHAT_ID: не задан (ищем чат автоматически)'
       - name: Сообщение с сервера
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
