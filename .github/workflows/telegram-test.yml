@@ -1,0 +1,32 @@
+name: Telegram test
+# Проверяет, что бот на сервере настроен: шлёт тестовое сообщение прямо с хостинга
+# и отправляет тестовую заявку через форму сайта. Токен и чаты в лог не выводятся.
+on:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Сообщение с сервера
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT || '22' }}
+          SSHPASS: ${{ secrets.SSH_PASSWORD }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+        run: |
+          sudo apt-get install -y -qq sshpass > /dev/null
+          sshpass -e ssh -p $SSH_PORT -o StrictHostKeyChecking=accept-new $SSH_USER@$SSH_HOST "
+            cd '$DEPLOY_PATH' || exit 1
+            T=\$(grep '^TELEGRAM_BOT_TOKEN=' .env 2>/dev/null | cut -d= -f2-); C=\$(grep '^TELEGRAM_CHAT_ID=' .env 2>/dev/null | cut -d= -f2-)
+            [ -n \"\$T\" ] && echo 'токен в .env: есть' || echo 'токен в .env: НЕТ'
+            [ -n \"\$C\" ] && echo 'чаты в .env: есть' || echo 'чаты в .env: НЕТ'
+            [ -n \"\$T\" ] && [ -n \"\$C\" ] || exit 0
+            for c in \$(echo \$C | tr ',' ' '); do
+              curl -s -m 20 -o /dev/null -w 'Telegram с сервера: %{http_code}\n' -d chat_id=\$c --data-urlencode 'text=✅ Бот подключён к сайту motor.automerc.by. Сюда будут приходить заявки.' https://api.telegram.org/bot\$T/sendMessage
+            done
+          " 2>&1 | grep -v 'post-quantum\|store now\|openssh.com/pq'
+      - name: Тестовая заявка через форму сайта
+        run: |
+          curl -s -X POST "${{ vars.NEXT_PUBLIC_SITE_URL }}/api/lead" -H 'content-type: application/json' \
+            -d '{"type":"callback","phone":"+70000000000","comment":"ТЕСТ — проверка доставки заявок, звонить не нужно","page":"проверка Telegram"}'; echo

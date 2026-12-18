@@ -82,6 +82,34 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Настройки заявок (почта, Telegram)
+        if: steps.cfg.outputs.ready == 'true'
+        env:
+          LEAD_EMAIL: ${{ secrets.LEAD_EMAIL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          # Значения не печатаются: репозиторий публичный. Они уходят только в .env на сервере.
+          : > server-env.txt
+          [ -n "$LEAD_EMAIL" ] && echo "LEAD_EMAIL=$LEAD_EMAIL" >> server-env.txt && echo 'Почта для заявок: задана'
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            echo "TELEGRAM_BOT_TOKEN=$TELEGRAM_BOT_TOKEN" >> server-env.txt
+            CHAT="$TELEGRAM_CHAT_ID"
+            if [ -z "$CHAT" ]; then
+              # Чаты, которые написали боту /start (или группы, куда его добавили) за последние сутки
+              CHAT=$(curl -s "https://api.telegram.org/bot$TELEGRAM_BOT_TOKEN/getUpdates" | jq -r '.result[]? | (.message // .edited_message // .channel_post // .my_chat_member).chat.id' | sort -u | paste -sd, -)
+            fi
+            if [ -n "$CHAT" ]; then
+              echo "::add-mask::$CHAT"
+              echo "TELEGRAM_CHAT_ID=$CHAT" >> server-env.txt
+              echo "Telegram: бот задан, чатов для заявок: $(echo "$CHAT" | tr ',' '\n' | wc -l)"
+            else
+              echo "::warning::Telegram: бот задан, но ему ещё никто не написал. Откройте бота в Telegram, нажмите «Старт» и запустите Deploy ещё раз."
+            fi
+          else
+            echo 'Telegram: секрет TELEGRAM_BOT_TOKEN не задан'
+          fi
+
       - name: Выложить на хостинг
         if: steps.cfg.outputs.ready == 'true'
         env:
@@ -91,13 +119,17 @@ jobs:
           SSHPASS: ${{ secrets.SSH_PASSWORD }}
           DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
           RESTART_CMD: ${{ vars.RESTART_CMD }}
-          LEAD_EMAIL: ${{ secrets.LEAD_EMAIL }}
         run: |
           sudo apt-get install -y -qq sshpass > /dev/null
           SSH="sshpass -e ssh -p $SSH_PORT -o StrictHostKeyChecking=accept-new -o ConnectTimeout=30 $SSH_USER@$SSH_HOST"
           # Загружаем архив, распаковываем во временную папку и подменяем файлы сайта.
           # .env и другие файлы, созданные на сервере, не трогаем.
           $SSH "mkdir -p '$DEPLOY_PATH' && cat > '$DEPLOY_PATH/.site.tgz'" < site.tgz
+          # Настройки заявок дописываем в .env на сервере (остальные строки .env не трогаем)
+          if [ -s server-env.txt ]; then
+            $SSH "cd '$DEPLOY_PATH' && cat > .env.new && touch .env && chmod 600 .env.new && grep -v -E \"^(\$(cut -d= -f1 .env.new | paste -sd'|' -))=\" .env >> .env.new || true; mv .env.new .env && echo 'Настройки заявок записаны в .env'" < server-env.txt
+          fi
+          rm -f server-env.txt
           $SSH "set -e
             cd '$DEPLOY_PATH'
             rm -rf .deploy-new && mkdir .deploy-new
@@ -109,7 +141,6 @@ jobs:
             rm -f motor-hosting.zip index.html package-lock.json
             mkdir -p tmp && touch tmp/restart.txt
             echo 'Файлы обновлены'
-            if [ -n '$LEAD_EMAIL' ]; then touch .env; grep -v '^LEAD_EMAIL=' .env > .env.tmp || true; echo 'LEAD_EMAIL=$LEAD_EMAIL' >> .env.tmp; mv .env.tmp .env; chmod 600 .env; echo 'Почта для заявок: задана'; else echo 'Почта для заявок: секрет LEAD_EMAIL не задан'; fi
             if [ -n \"$RESTART_CMD\" ]; then ${RESTART_CMD:-true}; else
               # Панель держит приложение в pm2 с автоперезапуском: завершаем процессы этого
               # проекта (npm start → node server.cjs), pm2 сразу поднимает новую версию.
