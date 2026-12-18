@@ -11,6 +11,10 @@ jobs:
           node-version: 22
       - run: npm i --no-save playwright@1 && npx playwright install --with-deps chromium
       - run: node scripts/metrika-check.cjs "${{ vars.NEXT_PUBLIC_SITE_URL }}/"
+      - name: Вариант без ssr
+        run: MODE='[["ssr:true, ",""]]' node scripts/metrika-check.cjs "${{ vars.NEXT_PUBLIC_SITE_URL }}/"
+      - name: Вариант без ssr и ecommerce
+        run: MODE='[["ssr:true, ",""],["ecommerce:\"dataLayer\", ",""]]' node scripts/metrika-check.cjs "${{ vars.NEXT_PUBLIC_SITE_URL }}/"
       - name: Заголовки и код в HTML
         run: |
           curl -sSI "${{ vars.NEXT_PUBLIC_SITE_URL }}/" | head -20

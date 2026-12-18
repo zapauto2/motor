@@ -7,7 +7,7 @@ const { chromium } = require('playwright');
   await ctx.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => undefined }));
   const p = await ctx.newPage();
   // MODE=generic — проверить вариант с общим tag.js (без ?id=) для всех счётчиков
-  if (process.env.MODE === 'generic') await p.route(url, async (r) => { const res = await r.fetch(); const t = (await res.text()).replace(/tag\.js\?id=\d+/g, 'tag.js'); r.fulfill({ response: res, body: t }); });
+  if (process.env.MODE) await p.route(url, async (r) => { const res = await r.fetch(); let t = await res.text(); for (const [a, b2] of JSON.parse(process.env.MODE)) t = t.split(a).join(b2); r.fulfill({ response: res, body: t }); });
   const seen = new Set();
   p.on('console', (m) => m.type() === 'error' && console.log('console error:', m.text().slice(0, 200)));
   p.on('pageerror', (e) => console.log('page error:', String(e).slice(0, 200)));
