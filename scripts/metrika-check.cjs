@@ -6,6 +6,9 @@ const { chromium } = require('playwright');
   const ctx = await b.newContext({ locale: 'ru-RU', userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36', viewport: { width: 1366, height: 800 } });
   await ctx.addInitScript(() => Object.defineProperty(navigator, 'webdriver', { get: () => undefined }));
   const p = await ctx.newPage();
+  // MODE=generic — проверить вариант с общим tag.js (без ?id=) для всех счётчиков
+  if (process.env.MODE === 'generic') await p.route(url, async (r) => { const res = await r.fetch(); const t = (await res.text()).replace(/tag\.js\?id=\d+/g, 'tag.js'); r.fulfill({ response: res, body: t }); });
+  const seen = new Set();
   p.on('console', (m) => m.type() === 'error' && console.log('console error:', m.text().slice(0, 200)));
   p.on('pageerror', (e) => console.log('page error:', String(e).slice(0, 200)));
   p.on('requestfailed', (r) => r.url().includes('yandex') && console.log('FAILED', r.url().slice(0, 140), r.failure()?.errorText));
@@ -20,8 +23,9 @@ const { chromium } = require('playwright');
     const u = r.url();
     if (!u.includes('mc.yandex')) return;
     console.log('←', r.status(), u.slice(0, 110));
+    const w = u.match(/\/watch\/(\d+)/); if (w) seen.add(w[1]);
     if (/\/watch\/\d+/.test(u) && !/wv-type/.test(u)) {
-      try { const t = await r.text(); const s = t.match(/"settings":\{.{0,400}/); if (s) console.log('   настройки счётчика:', s[0]); } catch {}
+      try { const t = await r.text(); const s = t.match(/"webvisor":\{[^}]*\}/); if (s) console.log('   настройки', u.match(/watch\/(\d+)/)[1], s[0]); } catch {}
     }
   });
   const resp = await p.goto(url, { waitUntil: 'networkidle' });
@@ -34,5 +38,6 @@ const { chromium } = require('playwright');
   await p.waitForTimeout(15000);
   const link = await p.$('a[href^="/engine/"]');
   if (link) { await link.click(); await p.waitForURL(/engine/); console.log('navigated', p.url()); for (let i = 0; i < 6; i++) { await p.mouse.wheel(0, 400); await p.waitForTimeout(800); } await p.waitForTimeout(15000); }
+  console.log('ИТОГ: хиты ушли в счётчики', [...seen].join(', ') || 'нет');
   await ctx.close(); await b.close();
 })();
