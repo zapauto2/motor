@@ -3,12 +3,21 @@
  * Перед запуском нужна сборка: npm ci && npm run build (в готовом архиве для хостинга она уже сделана).
  * Хостинг передаёт либо порт (PORT=3000), либо путь к сокет-файлу (PORT=/…/app.sock или SOCKET=…) — поддерживаются оба.
  */
+
 const { createServer } = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
 
 process.env.NODE_ENV = 'production';
 process.chdir(__dirname);
+
+// Настройки с сервера (.env в папке сайта): LEAD_EMAIL, TELEGRAM_BOT_TOKEN и т. п. Переменные панели важнее.
+try {
+  for (const line of fs.readFileSync(path.join(__dirname, '.env'), 'utf8').split(/\r?\n/)) {
+    const m = line.match(/^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/i);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^(['"])(.*)\1$/, '$2');
+  }
+} catch {}
 
 const raw = process.env.SOCKET || process.env.SOCKET_PATH || process.env.PORT || '3000';
 const target = /^\d+$/.test(raw) ? Number(raw) : raw;
